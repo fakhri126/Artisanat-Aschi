@@ -1,14 +1,23 @@
 import { Navbar } from '@/components/site/navbar'
 import { Footer } from '@/components/site/footer'
 import { Creations } from '@/components/site/creations'
+import { Product, Category } from '@/lib/api'
+import { getPublicProductsFromSupabase, getPublicCategoriesFromSupabase } from '@/lib/supabase-public'
 import type { Metadata } from 'next'
+
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title: "Pièces Disponibles — Artisanat Aschi",
   description: "Découvrez nos pièces d'art sculptées disponibles immédiatement à la commande : buffets d'apparat, miroirs, consoles et mobilier d'exception en noyer massif.",
 }
 
-export default function CreationsPage() {
+export default async function CreationsPage() {
+  const [initialProducts, initialCategories] = await Promise.all([
+    getPublicProductsFromSupabase().catch(() => [] as Product[]),
+    getPublicCategoriesFromSupabase().catch(() => [] as Category[]),
+  ])
+
   return (
     <main className="relative overflow-x-hidden bg-[#241812] min-h-screen font-sans text-[#F7F4EE]">
       {/* 🌟 FOND MAÎTRE SCROLLABLE UNIFORME (Luminosité constante sur toute la page, sans dégradé) */}
@@ -20,7 +29,7 @@ export default function CreationsPage() {
         <Navbar />
         
         <div className="pt-14 sm:pt-20">
-          <Creations />
+          <Creations initialProducts={initialProducts} initialCategories={initialCategories} />
         </div>
         <Footer />
       </div>

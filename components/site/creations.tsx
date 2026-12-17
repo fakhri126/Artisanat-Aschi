@@ -3,18 +3,42 @@
 import { useState, useEffect } from 'react'
 import { cn, isBijouxOrHandleProduct } from '@/lib/utils'
 import { Reveal } from './reveal'
-import { publicApi, Product } from '@/lib/api'
+import { publicApi, Product, Category } from '@/lib/api'
 import Link from 'next/link'
 import { ShoppingCart, Sparkles, Flame, CheckCircle2, ArrowRight } from 'lucide-react'
 import { useCart } from '@/lib/cart-context'
 import Image from 'next/image'
 
-export function Creations() {
+function buildAvailableCreations(validProds: Product[], catData: Category[]) {
+  const availableProds = validProds.filter((p) => {
+    return p.type !== 'CATALOGUE' && !isBijouxOrHandleProduct(p)
+  })
+  const catNames = new Set<string>()
+  if (Array.isArray(catData)) catData.forEach(c => catNames.add(c.name))
+  availableProds.forEach(p => {
+    if (p.category?.name) catNames.add(p.category.name)
+  })
+  return {
+    availableProds,
+    categories: ['Tout', 'Pièces uniques', ...Array.from(catNames)],
+  }
+}
+
+export function Creations({
+  initialProducts = [],
+  initialCategories = [],
+}: {
+  initialProducts?: Product[]
+  initialCategories?: Category[]
+} = {}) {
   const { addToCart } = useCart()
-  const [allProducts, setAllProducts] = useState<Product[]>([])
-  const [categories, setCategories] = useState<string[]>([])
+  const initialComputed = buildAvailableCreations(initialProducts, initialCategories)
+  const [allProducts, setAllProducts] = useState<Product[]>(initialComputed.availableProds)
+  const [categories, setCategories] = useState<string[]>(
+    initialProducts.length > 0 ? initialComputed.categories : []
+  )
   const [selectedCategory, setSelectedCategory] = useState<string>('Tout')
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(initialProducts.length === 0)
 
   async function fetchData() {
     try {
@@ -24,23 +48,16 @@ export function Creations() {
       ])
 
       const validProds = Array.isArray(prodData) ? prodData : []
-
-      // Only keep available products (not inspiration ones) and exclude Bijoux de Porte
-      const availableProds = validProds.filter((p) => {
-        return p.type !== 'CATALOGUE' && !isBijouxOrHandleProduct(p)
-      })
-      setAllProducts(availableProds)
-
-      const catNames = new Set<string>()
-      if (Array.isArray(catData)) catData.forEach(c => catNames.add(c.name))
-      availableProds.forEach(p => {
-        if (p.category?.name) catNames.add(p.category.name)
-      })
-
-      setCategories(['Tout', 'Pièces uniques', ...Array.from(catNames)])
+      if (validProds.length > 0 || allProducts.length === 0) {
+        const computed = buildAvailableCreations(validProds, Array.isArray(catData) ? catData : [])
+        setAllProducts(computed.availableProds)
+        setCategories(computed.categories)
+      }
     } catch (err) {
       console.error('Error fetching creations data:', err)
-      setCategories(['Tout', 'Pièces uniques', 'Buffets', 'Meubles TV', 'Miroirs', 'Portes', 'Coffres', 'Décoration', 'Tables'])
+      if (categories.length === 0) {
+        setCategories(['Tout', 'Pièces uniques', 'Buffets', 'Meubles TV', 'Miroirs', 'Portes', 'Coffres', 'Décoration', 'Tables'])
+      }
     } finally {
       setLoading(false)
     }

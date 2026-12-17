@@ -251,26 +251,19 @@ export function isLoggedIn(): boolean {
   return getAuthToken() !== null;
 }
 
-<<<<<<< HEAD
-// --- Client-side in-memory cache for public GET requests (5 min TTL) ---
+// --- Client-side in-memory cache + in-flight deduplication for public GET requests ---
 const publicApiCache = new Map<string, { timestamp: number; data: any }>();
+const inFlightPublicGet = new Map<string, Promise<any>>();
 const PUBLIC_CACHE_TTL_MS = 5 * 60 * 1000;
 
 export function invalidatePublicApiCache() {
   publicApiCache.clear();
+  inFlightPublicGet.clear();
   if (typeof window !== 'undefined') {
     try {
       localStorage.removeItem('aschi_catalog_products_v1');
     } catch {}
-=======
-// --- Client-side in-memory cache + in-flight deduplication for public GET requests ---
-const publicApiCache = new Map<string, { timestamp: number; data: any }>();
-const inFlightPublicGet = new Map<string, Promise<any>>();
-const PUBLIC_CACHE_TTL_MS = 60 * 1000;
-
-export function invalidatePublicApiCache() {
-  publicApiCache.clear();
-  inFlightPublicGet.clear();
+  }
 }
 
 export function seedPublicApiCache(endpoint: string, data: any, timestamp: number = Date.now()) {
@@ -290,7 +283,6 @@ async function fetchWithAdaptiveTimeout(input: RequestInfo | URL, init: RequestI
     return await fetch(input, { ...init, signal: controller.signal });
   } finally {
     clearTimeout(timer);
->>>>>>> 679fde97357e4e5b885ff8c83b7212d4d9fbea02
   }
 }
 
@@ -329,24 +321,32 @@ async function executeFetchApiNetwork<T>(
   }
 
   const baseUrl = getApiBaseUrl();
-<<<<<<< HEAD
+  const isLocalBase = baseUrl.includes('localhost') || baseUrl.includes('127.0.0.1');
+  const isPublicEndpoint = endpoint.startsWith('/public/');
   const fallbackBaseUrl = baseUrl.startsWith('/backend-api') ? DIRECT_BACKEND_API_URL : '/backend-api';
   let response: Response;
 
-  try {
-    response = await fetch(`${baseUrl}${endpoint}`, fetchOptions);
-  } catch (networkErr: any) {
-    if (typeof window !== 'undefined' && !endpoint.startsWith('/api/')) {
+  // Routes publiques (/public/**) dans le navigateur : passer EN PRIORITÉ par notre API Edge Next.js (/api/public/**)
+  // directement connectée à Supabase (même région eu-west-3 Paris que Vercel, cache CDN Edge, zéro dépendance Render).
+  if (typeof window !== 'undefined' && isPublicEndpoint) {
+    try {
+      const publicTimeout = Math.max(getAdaptiveRequestTimeoutMs(), 8000);
+      response = await fetchWithAdaptiveTimeout(`/api${endpoint}`, fetchOptions, publicTimeout);
+      if (!response.ok && response.status >= 500) {
+        const fallbackRes = await fetchWithAdaptiveTimeout(`${baseUrl}${endpoint}`, fetchOptions, 5000).catch(() => null);
+        if (fallbackRes && fallbackRes.ok) {
+          response = fallbackRes;
+        }
+      }
+    } catch (supabaseApiErr: any) {
       try {
-        console.warn(`[API] Retrying via fallback (${fallbackBaseUrl}${endpoint}):`, networkErr);
-        response = await fetch(`${fallbackBaseUrl}${endpoint}`, fetchOptions);
+        console.warn(`[API] /api${endpoint} a échoué, fallback vers backend (${baseUrl}${endpoint}):`, supabaseApiErr);
+        response = await fetchWithAdaptiveTimeout(`${baseUrl}${endpoint}`, fetchOptions);
       } catch {
-=======
-  const isLocalBase = baseUrl.includes('localhost') || baseUrl.includes('127.0.0.1');
-  let response: Response;
-
-  // Si le backend local (port 8081) est déjà détecté comme éteint, passer directement par le proxy Next.js /backend-api
-  if (typeof window !== 'undefined' && isLocalBase && localBackendUnreachable && !endpoint.startsWith('/api/')) {
+        throw supabaseApiErr;
+      }
+    }
+  } else if (typeof window !== 'undefined' && isLocalBase && localBackendUnreachable && !endpoint.startsWith('/api/')) {
     response = await fetchWithAdaptiveTimeout(`/backend-api${endpoint}`, fetchOptions);
   } else {
     try {
@@ -357,31 +357,24 @@ async function executeFetchApiNetwork<T>(
       if (isLocalBase) {
         localBackendUnreachable = true;
       }
-      // If browser direct call fails (e.g. local backend off, CORS, cold start), fallback to local Next.js rewrite /backend-api
-      if (typeof window !== 'undefined' && !baseUrl.startsWith('/backend-api') && !endpoint.startsWith('/api/')) {
+      if (typeof window !== 'undefined' && !endpoint.startsWith('/api/')) {
         try {
-          console.warn(`[API] Retrying via Next.js proxy (/backend-api${endpoint}):`, networkErr);
-          response = await fetchWithAdaptiveTimeout(`/backend-api${endpoint}`, fetchOptions);
+          console.warn(`[API] Retrying via fallback (${fallbackBaseUrl}${endpoint}):`, networkErr);
+          response = await fetchWithAdaptiveTimeout(`${fallbackBaseUrl}${endpoint}`, fetchOptions);
         } catch {
           throw networkErr;
         }
       } else {
->>>>>>> 679fde97357e4e5b885ff8c83b7212d4d9fbea02
         throw networkErr;
       }
     }
   }
 
   // Also fallback if status is 5xx (e.g. gateway error during spin-up)
-  if (!response.ok && response.status >= 500 && typeof window !== 'undefined' && !endpoint.startsWith('/api/')) {
+  if (!response.ok && response.status >= 500 && typeof window !== 'undefined' && !endpoint.startsWith('/api/') && !isPublicEndpoint) {
     try {
-<<<<<<< HEAD
       console.warn(`[API] Server returned ${response.status}, retrying via fallback (${fallbackBaseUrl}${endpoint})`);
-      const fallbackRes = await fetch(`${fallbackBaseUrl}${endpoint}`, fetchOptions);
-=======
-      console.warn(`[API] Server returned ${response.status}, retrying via Next.js proxy (/backend-api${endpoint})`);
-      const fallbackRes = await fetchWithAdaptiveTimeout(`/backend-api${endpoint}`, fetchOptions);
->>>>>>> 679fde97357e4e5b885ff8c83b7212d4d9fbea02
+      const fallbackRes = await fetchWithAdaptiveTimeout(`${fallbackBaseUrl}${endpoint}`, fetchOptions);
       if (fallbackRes.ok) {
         response = fallbackRes;
       }

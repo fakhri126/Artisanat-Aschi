@@ -39,36 +39,7 @@ export function MediaSection() {
   const [hasEnteredView, setHasEnteredView] = useState(false)
   const controlsTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 
-<<<<<<< HEAD
-  const [mediaData, setMediaData] = useState({
-    videoUrl: '/video-media-aschi.mp4',
-    badge: 'Passage Média & Télévision',
-    title: "L'Artisanat Aschi à l'Écran",
-    subtitle: 'Reportage Télévisé Intégral • Format Source 100% Sans Recadrage',
-    description: 'Plongez dans les coulisses de notre atelier familial à travers ce reportage télévisé dédié à la haute sculpture sur noyer et la sauvegarde de nos arts traditionnels.'
-  })
-
-  useEffect(() => {
-    fetch('/api/videos')
-      .then(res => res.json())
-      .then(data => {
-        if (data?.media) {
-          setMediaData(prev => ({
-            videoUrl: data.media.videoUrl || prev.videoUrl,
-            badge: data.media.badge || prev.badge,
-            title: data.media.title || prev.title,
-            subtitle: data.media.subtitle || prev.subtitle,
-            description: data.media.description || prev.description,
-          }))
-        }
-      })
-      .catch(() => {})
-  }, [])
-
   // Pause video if scrolled out of view & track first viewport entry for fast preload
-=======
-  // Pause video if scrolled out of view
->>>>>>> 679fde97357e4e5b885ff8c83b7212d4d9fbea02
   useEffect(() => {
     if (isInView && !hasEnteredView) {
       setHasEnteredView(true)

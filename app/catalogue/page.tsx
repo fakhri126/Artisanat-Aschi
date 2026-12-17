@@ -2,7 +2,8 @@ import { Navbar } from '@/components/site/navbar'
 import { Footer } from '@/components/site/footer'
 import { CatalogPage } from '@/components/site/catalog-page'
 import { CustomProcess } from '@/components/site/custom-process'
-import { parseProduct, Product, Category, getApiBaseUrl } from '@/lib/api'
+import { Product, Category } from '@/lib/api'
+import { getPublicProductsFromSupabase, getPublicCategoriesFromSupabase } from '@/lib/supabase-public'
 import type { Metadata } from 'next'
 
 export const revalidate = 60
@@ -13,34 +14,11 @@ export const metadata: Metadata = {
 }
 
 async function getInitialCatalogData(): Promise<{ products: Product[]; categories: Category[] }> {
-  const baseUrl = getApiBaseUrl()
   try {
-    const [prodRes, catRes] = await Promise.all([
-      fetch(`${baseUrl}/public/products?type=CATALOGUE`, {
-        next: { revalidate: 60 },
-        signal: AbortSignal.timeout(8000),
-      }).catch(() => null),
-      fetch(`${baseUrl}/public/categories`, {
-        next: { revalidate: 300 },
-        signal: AbortSignal.timeout(5000),
-      }).catch(() => null),
+    const [products, categories] = await Promise.all([
+      getPublicProductsFromSupabase({ type: 'CATALOGUE' }).catch(() => [] as Product[]),
+      getPublicCategoriesFromSupabase().catch(() => [] as Category[]),
     ])
-
-    let products: Product[] = []
-    if (prodRes && prodRes.ok) {
-      const raw = await prodRes.json()
-      const items: Product[] = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.content) ? raw.content : [])
-      products = items.map(parseProduct)
-    }
-
-    let categories: Category[] = []
-    if (catRes && catRes.ok) {
-      const rawCats = await catRes.json()
-      if (Array.isArray(rawCats)) {
-        categories = rawCats
-      }
-    }
-
     return { products, categories }
   } catch {
     return { products: [], categories: [] }
