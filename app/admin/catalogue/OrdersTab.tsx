@@ -84,24 +84,24 @@ export default function OrdersTab() {
     <div className="space-y-6 text-left">
       
       {/* Header & Stats Bar */}
-      <div className="bg-[#2E2018]/95 p-5 rounded-3xl border border-[#E6A635]/25 shadow-xl backdrop-blur-md">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E6A635]/20">
+      <div className="bg-white p-5 rounded-3xl border border-[#E8DFD4] shadow-xl backdrop-blur-md">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E8DFD4]">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#3B271C] border border-[#E6A635]/40 text-[#F2BD52] text-[10.5px] font-bold uppercase tracking-widest mb-1.5">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF8EE] border border-[#E8D7B0] text-[#996515] text-[10.5px] font-bold uppercase tracking-widest mb-1.5">
               <Sparkles className="size-3" />
               <span>Demandes Personnalisées d&apos;Atelier</span>
             </div>
-            <h2 className="font-heading text-2xl text-[#FAF7F2] font-semibold">
+            <h2 className="font-heading text-2xl text-[#1E1510] font-semibold">
               Fiches Devis &amp; Commandes Sur-Mesure
             </h2>
-            <p className="text-xs text-[#EAE4D9]/80 mt-1">
+            <p className="text-xs text-[#475569] mt-1">
               Demandes spécifiques envoyées par les clients depuis le configurateur et le nuancier du catalogue en ligne.
             </p>
           </div>
 
           <button 
             onClick={loadQuotes} 
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1A110B] border border-[#E6A635]/40 text-[#F2BD52] text-xs font-bold uppercase tracking-wider hover:bg-[#3B271C] transition-all cursor-pointer shrink-0 shadow-sm"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FAF8F5] border border-[#E8D7B0] text-[#996515] text-xs font-bold uppercase tracking-wider hover:bg-[#FDF8EE] transition-all cursor-pointer shrink-0 shadow-sm"
           >
             <RefreshCw className={`size-3.5 ${loadingQuotes ? 'animate-spin' : ''}`} /> Actualiser
           </button>
@@ -109,25 +109,25 @@ export default function OrdersTab() {
 
         {/* Quick KPI stats */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 text-xs">
-          <div className="bg-[#1A110B]/80 p-3 rounded-2xl border border-[#E6A635]/20 flex items-center justify-between">
-            <span className="text-[#EAE4D9]/70">Total Demandes :</span>
-            <span className="font-bold text-[#F2BD52] text-sm">{catalogQuotes.length}</span>
+          <div className="bg-[#FAF8F5] p-3 rounded-2xl border border-[#E8DFD4] flex items-center justify-between">
+            <span className="text-[#64748B]">Total Demandes :</span>
+            <span className="font-bold text-[#996515] text-sm">{catalogQuotes.length}</span>
           </div>
-          <div className="bg-[#1A110B]/80 p-3 rounded-2xl border border-amber-500/30 flex items-center justify-between">
-            <span className="text-amber-300/80">En attente :</span>
-            <span className="font-bold text-amber-400 text-sm">
+          <div className="bg-[#FAF8F5] p-3 rounded-2xl border border-amber-500/30 flex items-center justify-between">
+            <span className="text-amber-800">En attente :</span>
+            <span className="font-bold text-amber-700 text-sm">
               {catalogQuotes.filter(q => q.status === 'PENDING').length}
             </span>
           </div>
-          <div className="bg-[#1A110B]/80 p-3 rounded-2xl border border-blue-500/30 flex items-center justify-between">
-            <span className="text-blue-300/80">Contacté :</span>
-            <span className="font-bold text-blue-400 text-sm">
+          <div className="bg-[#FAF8F5] p-3 rounded-2xl border border-blue-500/30 flex items-center justify-between">
+            <span className="text-sky-800">Contacté :</span>
+            <span className="font-bold text-sky-700 text-sm">
               {catalogQuotes.filter(q => q.status === 'CONTACTED').length}
             </span>
           </div>
-          <div className="bg-[#1A110B]/80 p-3 rounded-2xl border border-emerald-500/30 flex items-center justify-between">
-            <span className="text-emerald-300/80">Confirmé :</span>
-            <span className="font-bold text-emerald-400 text-sm">
+          <div className="bg-[#FAF8F5] p-3 rounded-2xl border border-emerald-500/30 flex items-center justify-between">
+            <span className="text-emerald-800">Confirmé :</span>
+            <span className="font-bold text-emerald-700 text-sm">
               {catalogQuotes.filter(q => q.status === 'COMPLETED').length}
             </span>
           </div>
@@ -136,15 +136,15 @@ export default function OrdersTab() {
 
       {/* Quotes List / Cards */}
       {loadingQuotes ? (
-        <div className="p-16 text-center text-[#EAE4D9]/70 bg-[#2E2018]/50 rounded-3xl border border-[#E6A635]/20">
-          <div className="size-10 animate-spin rounded-full border-4 border-[#E6A635] border-t-transparent mx-auto mb-3" />
-          <p className="text-xs uppercase tracking-widest text-[#F2BD52] font-semibold">Chargement des fiches devis...</p>
+        <div className="p-16 text-center text-[#64748B] bg-white rounded-3xl border border-[#E8DFD4]">
+          <div className="size-10 animate-spin rounded-full border-4 border-[#C8960C] border-t-transparent mx-auto mb-3" />
+          <p className="text-xs uppercase tracking-widest text-[#996515] font-semibold">Chargement des fiches devis...</p>
         </div>
       ) : catalogQuotes.length === 0 ? (
-        <div className="p-16 text-center text-[#EAE4D9]/60 bg-[#2E2018]/60 rounded-3xl border border-dashed border-[#E6A635]/30">
-          <Bot className="size-12 mx-auto mb-3 text-[#E6A635]/40" />
-          <h3 className="font-heading text-lg text-[#FAF7F2] font-medium">Aucune demande de devis catalogue pour le moment</h3>
-          <p className="text-xs text-[#EAE4D9]/60 max-w-sm mx-auto mt-1">
+        <div className="p-16 text-center text-[#64748B] bg-white rounded-3xl border border-dashed border-[#E8DFD4]">
+          <Bot className="size-12 mx-auto mb-3 text-[#C8960C]/50" />
+          <h3 className="font-heading text-lg text-[#1E1510] font-medium">Aucune demande de devis catalogue pour le moment</h3>
+          <p className="text-xs text-[#64748B] max-w-sm mx-auto mt-1">
             Les demandes formulées par les visiteurs depuis les modèles du catalogue apparaîtront ici avec toutes leurs spécifications sur-mesure.
           </p>
         </div>
@@ -162,24 +162,24 @@ export default function OrdersTab() {
                 key={q.id}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-[#2E2018]/95 border border-[#E6A635]/25 hover:border-[#E6A635]/60 rounded-3xl overflow-hidden shadow-xl flex flex-col justify-between transition-all"
+                className="bg-white border border-[#E8DFD4] hover:border-[#C8960C]/60 rounded-3xl overflow-hidden shadow-xl flex flex-col justify-between transition-all"
               >
                 {/* Top Identity Header */}
-                <div className="p-4 sm:p-5 border-b border-[#E6A635]/15 bg-[#1A110B]/60 flex items-start justify-between gap-3">
+                <div className="p-4 sm:p-5 border-b border-[#E8DFD4] bg-[#FAF8F5] flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className="size-11 rounded-2xl bg-gradient-to-tr from-[#C78318] to-[#F3C45E] text-[#1A110B] font-bold text-sm flex items-center justify-center shadow-md shrink-0">
                       {q.fullName ? q.fullName.slice(0, 2).toUpperCase() : 'CL'}
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="font-heading text-base font-bold text-[#FAF7F2]">{q.fullName}</h3>
-                        <span className="font-mono text-[10px] text-[#F2BD52] bg-[#3B271C] px-1.5 py-0.5 rounded border border-[#E6A635]/30">
+                        <h3 className="font-heading text-base font-bold text-[#1E1510]">{q.fullName}</h3>
+                        <span className="font-mono text-[10px] text-[#996515] bg-[#FDF8EE] px-1.5 py-0.5 rounded border border-[#E8DFD4]">
                           #DEV-{q.id}
                         </span>
                       </div>
-                      <div className="flex items-center gap-3 text-[11px] text-[#EAE4D9]/70 mt-0.5">
+                      <div className="flex items-center gap-3 text-[11px] text-[#64748B] mt-0.5">
                         <span className="flex items-center gap-1">
-                          <Calendar className="size-3 text-[#E6A635]" />
+                          <Calendar className="size-3 text-[#C8960C]" />
                           {new Date(q.createdDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}
                         </span>
                       </div>
@@ -189,10 +189,10 @@ export default function OrdersTab() {
                   {/* Status pill */}
                   <span className={`px-2.5 py-1 rounded-full text-[10px] uppercase font-bold tracking-wider border shadow-xs ${
                     q.status === 'PENDING' 
-                      ? 'bg-amber-950/80 text-amber-300 border-amber-500/40' 
+                      ? 'bg-amber-50 text-amber-800 border-amber-500/40' 
                       : q.status === 'CONTACTED' 
-                        ? 'bg-blue-950/80 text-blue-300 border-blue-500/40' 
-                        : 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40'
+                        ? 'bg-sky-50 text-sky-800 border-blue-500/40' 
+                        : 'bg-emerald-50 text-emerald-800 border-emerald-500/40'
                   }`}>
                     {q.status === 'PENDING' ? 'En attente' : q.status === 'CONTACTED' ? 'Contacté' : 'Confirmé / Confection'}
                   </span>
@@ -208,7 +208,7 @@ export default function OrdersTab() {
                         href={waLink} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/90 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition-all shadow-sm cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-500/40 text-emerald-800 text-xs font-bold transition-all shadow-sm cursor-pointer"
                       >
                         <MessageCircle className="size-3.5" /> WhatsApp direct
                       </a>
@@ -216,7 +216,7 @@ export default function OrdersTab() {
                     {q.phoneNumber && (
                       <a 
                         href={`tel:${q.phoneNumber}`} 
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1A110B] hover:bg-[#3B271C] border border-[#E6A635]/30 text-[#F2BD52] text-xs font-semibold transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#FDF8EE] border border-[#E8DFD4] text-[#996515] text-xs font-semibold transition-all cursor-pointer"
                       >
                         <Phone className="size-3.5" /> {q.phoneNumber}
                       </a>
@@ -224,16 +224,16 @@ export default function OrdersTab() {
                     {q.email && (
                       <a 
                         href={`mailto:${q.email}?subject=Devis Artisanat Aschi - Modèle ${prod?.name || 'Catalogue'}`} 
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1A110B] hover:bg-[#3B271C] border border-[#E6A635]/30 text-[#EAE4D9] text-xs transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#FDF8EE] border border-[#E8DFD4] text-[#334155] text-xs transition-all cursor-pointer"
                       >
-                        <Mail className="size-3.5 text-[#F2BD52]" /> {q.email}
+                        <Mail className="size-3.5 text-[#996515]" /> {q.email}
                       </a>
                     )}
                   </div>
 
                   {/* Product Card Highlight */}
-                  <div className="flex items-center gap-3 p-3 rounded-2xl bg-[#1A110B]/70 border border-[#E6A635]/25">
-                    <div className="size-16 rounded-xl overflow-hidden bg-black/50 border border-[#E6A635]/30 shrink-0">
+                  <div className="flex items-center gap-3 p-3 rounded-2xl bg-[#FAF8F5] border border-[#E8DFD4]">
+                    <div className="size-16 rounded-xl overflow-hidden bg-black/50 border border-[#E8DFD4] shrink-0">
                       <img 
                         src={prodImage} 
                         alt={prod?.name || 'Modèle catalogue'} 
@@ -243,35 +243,35 @@ export default function OrdersTab() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-1">
-                        <span className="text-[10px] uppercase font-bold tracking-wider text-[#F2BD52]">
+                        <span className="text-[10px] uppercase font-bold tracking-wider text-[#996515]">
                           {prod?.category?.name || 'Modèle Catalogue'}
                         </span>
                         {prod?.id && (
                           <Link 
                             href={`/produits/${prod.id}`} 
                             target="_blank" 
-                            className="text-[10.5px] text-[#F2BD52] hover:underline flex items-center gap-0.5 font-medium"
+                            className="text-[10.5px] text-[#996515] hover:underline flex items-center gap-0.5 font-medium"
                           >
                             Fiche public <ExternalLink className="size-3" />
                           </Link>
                         )}
                       </div>
-                      <h4 className="font-heading text-sm font-bold text-[#FAF7F2] truncate mt-0.5">
+                      <h4 className="font-heading text-sm font-bold text-[#1E1510] truncate mt-0.5">
                         {prod?.name || 'Modèle du Catalogue'}
                       </h4>
-                      <p className="text-[11px] text-[#EAE4D9]/70 truncate">
+                      <p className="text-[11px] text-[#64748B] truncate">
                         {prod?.materials || 'Bois noble & Faïence artisanale'}
                       </p>
                     </div>
                   </div>
 
                   {/* Customization Details Block */}
-                  <div className="space-y-2 bg-[#241812]/90 p-3.5 rounded-2xl border border-[#E6A635]/20 text-xs">
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#F2BD52] flex items-center gap-1">
+                  <div className="space-y-2 bg-[#FAF8F5] p-3.5 rounded-2xl border border-[#E8DFD4] text-xs">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#996515] flex items-center gap-1">
                       <SlidersHorizontal className="size-3" /> Spécifications Demandées :
                     </span>
                     
-                    <div className="text-[#FAF7F2] leading-relaxed whitespace-pre-line font-sans text-xs bg-[#1A110B]/60 p-2.5 rounded-xl border border-white/5">
+                    <div className="text-[#1E1510] leading-relaxed whitespace-pre-line font-sans text-xs bg-[#FAF8F5] p-2.5 rounded-xl border border-[#E8DFD4]">
                       {q.personalizationDetails || q.message || 'Aucune note complémentaire.'}
                     </div>
                   </div>
@@ -279,14 +279,14 @@ export default function OrdersTab() {
                 </div>
 
                 {/* Bottom Status & Management Actions */}
-                <div className="p-4 border-t border-[#E6A635]/20 bg-[#1A110B]/80 flex items-center justify-between gap-2 flex-wrap">
+                <div className="p-4 border-t border-[#E8DFD4] bg-[#FAF8F5] flex items-center justify-between gap-2 flex-wrap">
                   {/* Status switcher */}
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[10px] uppercase font-bold text-[#EAE4D9]/60 mr-1">Statut :</span>
+                    <span className="text-[10px] uppercase font-bold text-[#64748B] mr-1">Statut :</span>
                     <button
                       onClick={() => handleUpdateQuoteStatus(q.id, 'PENDING')}
                       className={`px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                        q.status === 'PENDING' ? 'bg-amber-500 text-[#1A110B]' : 'bg-white/5 text-[#EAE4D9]/60 hover:text-white'
+                        q.status === 'PENDING' ? 'bg-amber-500 text-white' : 'bg-[#FAF8F5] text-[#64748B] hover:text-[#1E1510] border border-[#E2DBD0]'
                       }`}
                     >
                       En attente
@@ -294,7 +294,7 @@ export default function OrdersTab() {
                     <button
                       onClick={() => handleUpdateQuoteStatus(q.id, 'CONTACTED')}
                       className={`px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                        q.status === 'CONTACTED' ? 'bg-blue-500 text-white' : 'bg-white/5 text-[#EAE4D9]/60 hover:text-white'
+                        q.status === 'CONTACTED' ? 'bg-blue-500 text-white' : 'bg-[#FAF8F5] text-[#64748B] hover:text-[#1E1510] border border-[#E2DBD0]'
                       }`}
                     >
                       Contacté
@@ -302,7 +302,7 @@ export default function OrdersTab() {
                     <button
                       onClick={() => handleUpdateQuoteStatus(q.id, 'COMPLETED')}
                       className={`px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                        q.status === 'COMPLETED' ? 'bg-emerald-500 text-white' : 'bg-white/5 text-[#EAE4D9]/60 hover:text-white'
+                        q.status === 'COMPLETED' ? 'bg-emerald-500 text-white' : 'bg-[#FAF8F5] text-[#64748B] hover:text-[#1E1510] border border-[#E2DBD0]'
                       }`}
                     >
                       Validé
@@ -313,13 +313,13 @@ export default function OrdersTab() {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setSelectedQuoteForInspection(q)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#3B271C] hover:bg-[#4A3224] border border-[#E6A635]/40 text-[#F2BD52] text-xs font-semibold transition-all cursor-pointer shadow-sm"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#FDF8EE] hover:bg-[#EFECE6] border border-[#E8D7B0] text-[#996515] text-xs font-semibold transition-all cursor-pointer shadow-sm"
                     >
                       <FileText className="size-3.5" /> Fiche complète
                     </button>
                     <button
                       onClick={() => handleDeleteQuote(q.id)}
-                      className="p-1.5 rounded-xl text-red-400 hover:bg-red-500/20 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-xl text-red-600 hover:bg-red-500/20 transition-colors cursor-pointer"
                       title="Supprimer cette demande"
                     >
                       <Trash2 className="size-4" />
@@ -340,26 +340,26 @@ export default function OrdersTab() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="bg-[#211A15] border border-[#3A2E24] w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl flex flex-col text-[#F5F0E8] max-h-[90vh]"
+            className="bg-white border border-[#E8DFD4] w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl flex flex-col text-[#1E1510] max-h-[90vh]"
           >
             {/* Header */}
-            <div className="p-5 border-b border-[#3A2E24] bg-[#1A1410] flex items-center justify-between">
+            <div className="p-5 border-b border-[#E8DFD4] bg-white flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="size-10 rounded-2xl bg-[#C8794D]/20 border border-[#C8794D]/30 text-[#C8794D] flex items-center justify-center font-bold">
                   <FileText className="size-5" />
                 </div>
                 <div>
-                  <h3 className="font-heading text-lg font-bold text-[#F5F0E8]">
+                  <h3 className="font-heading text-lg font-bold text-[#1E1510]">
                     Fiche Complète de Devis Atelier #{selectedQuoteForInspection.id}
                   </h3>
-                  <p className="text-xs text-[#D9C8AE]/70">
+                  <p className="text-xs text-[#64748B]">
                     Date de réception : {new Date(selectedQuoteForInspection.createdDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
                   </p>
                 </div>
               </div>
               <button 
                 onClick={() => setSelectedQuoteForInspection(null)}
-                className="size-8 rounded-full bg-white/5 hover:bg-white/10 text-[#D9C8AE] flex items-center justify-center transition-colors cursor-pointer"
+                className="size-8 rounded-full bg-[#FAF8F5] hover:bg-[#EFECE6] text-[#334155] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="size-4" />
               </button>
@@ -368,25 +368,25 @@ export default function OrdersTab() {
             {/* Content */}
             <div className="p-6 space-y-5 overflow-y-auto">
               {/* Client Info Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-[#15120F] border border-[#3A2E24] text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-[#FAF8F5] border border-[#E8DFD4] text-xs">
                 <div>
                   <p className="text-[10px] uppercase font-bold text-[#C8794D]">Nom du client</p>
-                  <p className="font-semibold text-[#F5F0E8] mt-0.5">{selectedQuoteForInspection.fullName}</p>
+                  <p className="font-semibold text-[#1E1510] mt-0.5">{selectedQuoteForInspection.fullName}</p>
                 </div>
                 <div>
                   <p className="text-[10px] uppercase font-bold text-[#C8794D]">Téléphone</p>
-                  <p className="font-semibold text-[#F5F0E8] mt-0.5">{selectedQuoteForInspection.phoneNumber}</p>
+                  <p className="font-semibold text-[#1E1510] mt-0.5">{selectedQuoteForInspection.phoneNumber}</p>
                 </div>
                 <div>
                   <p className="text-[10px] uppercase font-bold text-[#C8794D]">Email</p>
-                  <p className="font-semibold text-[#F5F0E8] mt-0.5 truncate">{selectedQuoteForInspection.email}</p>
+                  <p className="font-semibold text-[#1E1510] mt-0.5 truncate">{selectedQuoteForInspection.email}</p>
                 </div>
               </div>
 
               {/* Product Highlight */}
               {selectedQuoteForInspection.product && (
-                <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#15120F] border border-[#3A2E24]">
-                  <div className="size-20 rounded-xl overflow-hidden bg-black/60 border border-[#3A2E24] shrink-0">
+                <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#FAF8F5] border border-[#E8DFD4]">
+                  <div className="size-20 rounded-xl overflow-hidden bg-black/60 border border-[#E8DFD4] shrink-0">
                     <img 
                       src={selectedQuoteForInspection.product.images?.[0]?.imageUrl || '/placeholder.png'} 
                       alt={selectedQuoteForInspection.product.name} 
@@ -397,10 +397,10 @@ export default function OrdersTab() {
                     <span className="text-[10px] uppercase font-bold tracking-wider text-[#C8794D]">
                       {selectedQuoteForInspection.product.category?.name || 'Catalogue'}
                     </span>
-                    <h4 className="font-heading text-base font-bold text-[#F5F0E8]">
+                    <h4 className="font-heading text-base font-bold text-[#1E1510]">
                       {selectedQuoteForInspection.product.name}
                     </h4>
-                    <p className="text-xs text-[#D9C8AE]/70 mt-0.5">
+                    <p className="text-xs text-[#64748B] mt-0.5">
                       {selectedQuoteForInspection.product.materials || 'Bois noble & Faïence d’art'}
                     </p>
                   </div>
@@ -412,17 +412,17 @@ export default function OrdersTab() {
                 <h4 className="text-xs uppercase font-bold text-[#C8794D] tracking-wider">
                   Détails de Personnalisation &amp; Notes
                 </h4>
-                <div className="p-4 rounded-2xl bg-[#15120F] border border-[#3A2E24] text-sm leading-relaxed text-[#F5F0E8] whitespace-pre-line">
+                <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E8DFD4] text-sm leading-relaxed text-[#1E1510] whitespace-pre-line">
                   {selectedQuoteForInspection.personalizationDetails || selectedQuoteForInspection.message}
                 </div>
               </div>
             </div>
 
             {/* Footer */}
-            <div className="p-4 border-t border-[#3A2E24] bg-[#1A1410] flex items-center justify-between">
+            <div className="p-4 border-t border-[#E8DFD4] bg-white flex items-center justify-between">
               <button 
                 onClick={() => window.print()} 
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 text-xs font-semibold text-[#D9C8AE] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FAF8F5] hover:bg-[#EFECE6] text-xs font-semibold text-[#334155] cursor-pointer"
               >
                 <Printer className="size-3.5" /> Imprimer la fiche
               </button>

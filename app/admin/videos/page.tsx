@@ -245,40 +245,39 @@ export default function AdminVideosPage() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6 pb-16">
-      {/* En-tête Statutaire */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-[#E8DFD4] shadow-xs">
+    <div className="space-y-6 pb-10 text-left text-[#0F172A]">
+      {/* En-tête Statutaire Unifié */}
+      <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-[#E8DFD4] shadow-xs overflow-hidden">
+        <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#C17D59] via-[#C8960C] to-[#E5D7C5]" />
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="p-2 rounded-xl bg-[#FAF0E6] text-[#C17D59]">
-              <Video className="size-5" />
-            </span>
-            <h1 className="font-heading text-2xl font-bold text-[#0F172A]">
-              Gestion des Vidéos
-            </h1>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FDF8EE] border border-[#E8D7B0] text-[#996515] text-[10.5px] uppercase tracking-widest mb-2 font-bold">
+            <Video className="size-3 text-[#C8960C]" /> Studio Vidéo &amp; Médias
           </div>
-          <p className="text-xs text-[#78695C] mt-1">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1E1510] tracking-tight">
+            Gestion des Vidéos
+          </h1>
+          <p className="text-xs sm:text-sm text-[#64748B] mt-1">
             Pilotez l’intégralité des vidéos de la Maison Aschi : Témoignages clients, Savoir-Faire d’atelier et Reportages Médias.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           <a
             href="/#temoignages"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#E8DFD4] hover:bg-[#FAF8F5] text-xs font-semibold text-[#0F172A] transition-colors"
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#E2DBD0] bg-[#FAF8F5] hover:bg-[#EFECE6] text-xs font-semibold text-[#1E1510] transition-colors"
           >
-            <Eye className="size-3.5" />
+            <Eye className="size-3.5 text-[#C8960C]" />
             <span>Voir le site</span>
-            <ExternalLink className="size-3 opacity-50" />
+            <ExternalLink className="size-3 opacity-60" />
           </a>
 
           <button
             type="button"
             onClick={() => handleSave()}
             disabled={saving}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F172A] text-white hover:bg-[#1E293B] active:scale-98 transition-all text-xs font-bold uppercase tracking-wider shadow-sm cursor-pointer disabled:opacity-50"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#2B1D14] via-[#3A2A1E] to-[#523828] hover:from-[#C17D59] hover:to-[#C8960C] text-white transition-all text-xs font-bold uppercase tracking-wider shadow-md cursor-pointer disabled:opacity-50"
           >
             {saving ? (
               <>

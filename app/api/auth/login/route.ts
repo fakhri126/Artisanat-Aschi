@@ -82,41 +82,41 @@ export async function POST(req: NextRequest) {
             role: row.role || 'ROLE_ADMIN',
           }
         }
-      } else if (
-        rawUsername.toLowerCase() === (process.env.ADMIN_DEFAULT_USERNAME || 'admin').toLowerCase() &&
-        password === (process.env.ADMIN_DEFAULT_PASSWORD || 'adminpassword')
-      ) {
-        // Si aucun compte admin n'existe encore en base, l'initialiser comme DatabaseSeeder.java
-        const defaultEmail = 'admin@artisanat-aschi.com'
-        await pool
-          .query(
-            `INSERT INTO admins (username, password, email, role)
-             VALUES ($1, extensions.crypt($2, extensions.gen_salt('bf', 10)), $3, 'ROLE_ADMIN')
-             ON CONFLICT (username) DO NOTHING`,
-            ['admin', password, defaultEmail]
-          )
-          .catch(() => {})
-        authenticatedAdmin = {
-          username: 'admin',
-          email: defaultEmail,
-          role: 'ROLE_ADMIN',
+      } else {
+        // Ne créer un compte par défaut QUE si la table admins est totalement vide
+        // (évite la réactivation de l'ancien identifiant après changement par le client)
+        const countRes = await pool.query(`SELECT COUNT(*)::int AS total FROM admins`)
+        const totalAdmins = countRes.rows[0]?.total ?? 1
+        if (
+          totalAdmins === 0 &&
+          rawUsername.toLowerCase() === (process.env.ADMIN_DEFAULT_USERNAME || 'admin').toLowerCase() &&
+          password === (process.env.ADMIN_DEFAULT_PASSWORD || 'adminpassword')
+        ) {
+          const defaultEmail = 'admin@artisanat-aschi.com'
+          await pool
+            .query(
+              `INSERT INTO admins (username, password, email, role)
+               VALUES ($1, extensions.crypt($2, extensions.gen_salt('bf', 10)), $3, 'ROLE_ADMIN')
+               ON CONFLICT (username) DO NOTHING`,
+              ['admin', password, defaultEmail]
+            )
+            .catch(() => {})
+          authenticatedAdmin = {
+            username: 'admin',
+            email: defaultEmail,
+            role: 'ROLE_ADMIN',
+          }
         }
       }
     } catch (dbErr) {
-      console.warn('[Auth API] Fallback suite à erreur connexion DB:', dbErr)
+      console.warn('[Auth API] Erreur connexion DB:', dbErr)
     }
 
-    // 2. Fallback de secours si la base est momentanément injoignable
     if (!dbChecked) {
-      const expectedUser = process.env.ADMIN_DEFAULT_USERNAME || 'admin'
-      const expectedPass = process.env.ADMIN_DEFAULT_PASSWORD || 'adminpassword'
-      if (rawUsername.toLowerCase() === expectedUser.toLowerCase() && password === expectedPass) {
-        authenticatedAdmin = {
-          username: expectedUser,
-          email: `${expectedUser}@artisanat-aschi.com`,
-          role: 'ROLE_ADMIN',
-        }
-      }
+      return NextResponse.json(
+        { error: 'Base de données momentanément indisponible. Veuillez réessayer.', status: 503 },
+        { status: 503 }
+      )
     }
 
     if (!authenticatedAdmin) {
@@ -126,14 +126,8 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // 3. Générer le JWT compatible Spring Boot & Middleware Next.js
+    // 2. Générer le JWT compatible Spring Boot & Middleware Next.js
     const token = generateCompatibleJwt(authenticatedAdmin.username)
-
-    // Réveiller le backend Render en arrière-plan (non-bloquant) s'il est en veille
-    fetch('https://artisanat-aschi-backend.onrender.com/api/public/categories', {
-      method: 'GET',
-      signal: AbortSignal.timeout(4000),
-    }).catch(() => {})
 
     const response = NextResponse.json({
       token,
@@ -142,13 +136,12 @@ export async function POST(req: NextRequest) {
       role: authenticatedAdmin.role,
     })
 
-    // Poser le cookie admin_token côté serveur pour garantir la synchronisation avec middleware.ts
     response.cookies.set('admin_token', token, {
       path: '/',
       maxAge: JWT_EXPIRATION_SECONDS,
       sameSite: 'lax',
       secure: process.env.NODE_ENV === 'production',
-      httpOnly: false, // Doit rester lisible côté client pour la synchro localStorage/cookie
+      httpOnly: false,
     })
 
     return response

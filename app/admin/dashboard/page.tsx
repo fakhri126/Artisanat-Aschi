@@ -19,7 +19,8 @@ import {
   Search, 
   BookImage, 
   MessageCircle,
-  Gem
+  Gem,
+  ShieldCheck
 } from 'lucide-react'
 import {
   AreaChart,
@@ -329,19 +330,28 @@ export default function DashboardPage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
-            <div className="flex items-center gap-2 bg-[#FAF8F5] border border-[#E2DBD0] px-3.5 py-1.5 rounded-full text-xs text-[#334155]">
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div className="flex items-center gap-2 bg-[#FAF8F5] border border-[#E2DBD0] px-3.5 py-2 rounded-xl text-xs text-[#334155]">
               <Calendar className="size-3.5 text-[#C8960C]" />
               <span className="font-semibold">{dateStr}</span>
             </div>
 
+            <Link
+              href="/admin/settings"
+              className="flex items-center gap-1.5 bg-[#FAF8F5] hover:bg-[#EFECE6] border border-[#E2DBD0] px-3.5 py-2 rounded-xl text-xs font-bold text-[#1E1510] transition-all shadow-2xs"
+              title="Modifier mon identifiant et mot de passe"
+            >
+              <ShieldCheck className="size-3.5 text-[#C17D59]" />
+              <span>Mes accès</span>
+            </Link>
+
             <button 
               onClick={loadDashboardData} 
               disabled={isRefreshing}
-              className="flex items-center gap-1.5 bg-[#FAF8F5] hover:bg-white border border-[#C8960C]/40 px-3.5 py-1.5 rounded-full text-xs font-bold text-[#996515] transition-all cursor-pointer shadow-2xs hover:shadow-xs active:scale-95 disabled:opacity-50"
+              className="flex items-center gap-1.5 bg-gradient-to-r from-[#2B1D14] via-[#3A2A1E] to-[#523828] hover:from-[#C17D59] hover:to-[#C8960C] px-4 py-2 rounded-xl text-xs font-bold text-white transition-all cursor-pointer shadow-sm active:scale-95 disabled:opacity-50"
               title="Actualiser les données"
             >
-              <RefreshCw className={`size-3.5 text-[#C8960C] ${isRefreshing ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`size-3.5 text-[#F3C45E] ${isRefreshing ? 'animate-spin' : ''}`} />
               <span>Actualiser</span>
             </button>
           </div>

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Sparkles, ShoppingBag, DoorOpen } from 'lucide-react'
+import { Sparkles, ShoppingBag } from 'lucide-react'
 import CatalogTab from './CatalogTab'
 import OrdersTab from './OrdersTab'
 
@@ -18,49 +18,53 @@ export default function AdminBijouxDePorteContainer() {
   }, [])
 
   return (
-    <div className="text-[#0F172A] -m-6 md:-m-10">
-      {/* Tabs Header */}
-      <div className="px-6 md:px-10 pt-6 pb-0 border-b border-[#E8DFD4] bg-white/90 backdrop-blur-md sticky top-0 z-40">
-        <div className="mb-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF0E6] border border-[#E8DFD4] text-[#C17D59] text-[10px] uppercase tracking-widest mb-2 font-semibold">
-            <Sparkles className="size-3" /> Quincaillerie Décorative d&apos;Art
-          </div>
-          <h1 className="font-heading text-2xl md:text-3xl text-[#0F172A] font-bold">
-            Gestion Bijoux de Porte &amp; Poignées d&apos;Art
-          </h1>
-          <p className="text-xs text-[#475569] mt-1">
-            Gérez vos 2 univers : Poignées de Portes (Sur-Mesure) et Poignées de Meubles (Planches &amp; Modèles commandables).
-          </p>
-        </div>
+    <div className="space-y-6 pb-10 text-left text-[#0F172A]">
+      {/* ─── Header Unifié ─── */}
+      <div className="relative bg-white border border-[#E8DFD4] rounded-2xl p-6 shadow-xs overflow-hidden">
+        <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#C17D59] via-[#C8960C] to-[#E5D7C5]" />
 
-        <div className="flex gap-6">
-          <button
-            onClick={() => setActiveTab('CATALOG')}
-            className={`pb-3 flex items-center gap-2 font-heading tracking-wide transition-colors cursor-pointer text-xs uppercase ${
-              activeTab === 'CATALOG'
-                ? 'border-b-2 border-[#C8960C] text-[#0F172A] font-bold'
-                : 'text-[#64748B] hover:text-[#0F172A]'
-            }`}
-          >
-            <Sparkles className="size-3.5 text-[#C8960C]" />
-            Catalogue &amp; Planches de Modèles
-          </button>
-          
-          <button
-            onClick={() => setActiveTab('ORDERS')}
-            className={`pb-3 flex items-center gap-2 font-heading tracking-wide transition-colors cursor-pointer text-xs uppercase ${
-              activeTab === 'ORDERS'
-                ? 'border-b-2 border-[#C8960C] text-[#0F172A] font-bold'
-                : 'text-[#64748B] hover:text-[#0F172A]'
-            }`}
-          >
-            <ShoppingBag className="size-3.5 text-[#C8960C]" />
-            Demandes d&apos;Études &amp; Commandes
-          </button>
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FDF8EE] border border-[#E8D7B0] text-[#996515] text-[10.5px] uppercase tracking-widest mb-2 font-bold">
+              <Sparkles className="size-3 text-[#C8960C]" /> Quincaillerie Décorative d&apos;Art
+            </div>
+            <h1 className="font-serif text-2xl sm:text-3xl text-[#1E1510] font-bold tracking-tight">
+              Gestion Bijoux de Porte &amp; Poignées d&apos;Art
+            </h1>
+            <p className="text-xs sm:text-sm text-[#64748B] mt-1 max-w-2xl">
+              Gérez vos 2 univers : Poignées de Portes (Sur-Mesure) et Poignées de Meubles (Planches &amp; Modèles commandables).
+            </p>
+          </div>
+
+          <div className="inline-flex bg-[#EFECE6] p-1.5 rounded-2xl border border-[#E2DBD0] gap-1.5 self-start md:self-auto shrink-0">
+            <button
+              onClick={() => setActiveTab('CATALOG')}
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                activeTab === 'CATALOG'
+                  ? 'bg-white text-[#1E1510] shadow-xs border border-[#E2DBD0]'
+                  : 'text-[#64748B] hover:text-[#1E1510]'
+              }`}
+            >
+              <Sparkles className="size-3.5 text-[#C8960C]" />
+              <span>Catalogue &amp; Planches</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('ORDERS')}
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                activeTab === 'ORDERS'
+                  ? 'bg-white text-[#1E1510] shadow-xs border border-[#E2DBD0]'
+                  : 'text-[#64748B] hover:text-[#1E1510]'
+              }`}
+            >
+              <ShoppingBag className="size-3.5 text-[#C17D59]" />
+              <span>Demandes &amp; Commandes</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <div className="mt-0">
+      <div>
         {activeTab === 'CATALOG' && <CatalogTab />}
         {activeTab === 'ORDERS' && <OrdersTab />}
       </div>

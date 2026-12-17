@@ -84,27 +84,31 @@ export default function AdminNewsPage() {
   }, [news, searchQuery])
 
   return (
-    <div className="p-6 md:p-10 space-y-8 text-left text-[#0F172A]">
-      {/* ─── Header ─── */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E8DFD4] pb-6">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF0E6] border border-[#E8DFD4] text-[#C17D59] text-xs uppercase tracking-widest mb-2 font-semibold">
-            <Newspaper className="size-3.5" /> Événements &amp; Vie de l&apos;Atelier
-          </div>
-          <h1 className="font-heading text-3xl md:text-4xl text-[#0F172A] font-bold">
-            Actualités
-          </h1>
-          <p className="text-sm text-[#475569] mt-1 font-normal">
-            Gérez les annonces, expositions et histoires de l&apos;atelier pour tenir votre audience informée.
-          </p>
-        </div>
+    <div className="space-y-6 pb-10 text-left text-[#0F172A]">
+      {/* ─── Header Unifié ─── */}
+      <div className="relative bg-white border border-[#E8DFD4] rounded-2xl p-6 shadow-xs overflow-hidden">
+        <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#C17D59] via-[#C8960C] to-[#E5D7C5]" />
 
-        <button
-          onClick={openCreateModal}
-          className="inline-flex items-center gap-2 bg-[#0F172A] hover:bg-[#C8960C] text-white px-5 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-all shadow-md self-start md:self-auto cursor-pointer"
-        >
-          <Plus className="size-4" /> Publier une actualité
-        </button>
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FDF8EE] border border-[#E8D7B0] text-[#996515] text-[10.5px] uppercase tracking-widest mb-2 font-bold">
+              <Newspaper className="size-3 text-[#C8960C]" /> Événements &amp; Vie de l&apos;Atelier
+            </div>
+            <h1 className="font-serif text-2xl sm:text-3xl text-[#1E1510] font-bold tracking-tight">
+              Actualités
+            </h1>
+            <p className="text-xs sm:text-sm text-[#64748B] mt-1 max-w-2xl">
+              Gérez les annonces, expositions et histoires de l&apos;atelier pour tenir votre audience informée.
+            </p>
+          </div>
+
+          <button
+            onClick={openCreateModal}
+            className="inline-flex items-center gap-2 bg-gradient-to-r from-[#2B1D14] via-[#3A2A1E] to-[#523828] hover:from-[#C17D59] hover:to-[#C8960C] text-white px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-md self-start md:self-auto cursor-pointer"
+          >
+            <Plus className="size-4 text-[#F3C45E]" /> Publier une actualité
+          </button>
+        </div>
       </div>
 
       {/* ─── Barre de Recherche & Contrôles ─── */}

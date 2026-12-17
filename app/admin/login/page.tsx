@@ -1,17 +1,16 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { useRouter } from 'next/navigation'
 import { adminApi, isLoggedIn } from '@/lib/api'
-import { Gem, Lock, User, AlertCircle } from 'lucide-react'
+import { Gem, Lock, User, AlertCircle, Eye, EyeOff, ShieldCheck, ArrowRight } from 'lucide-react'
+import Link from 'next/link'
 
 export default function LoginPage() {
-  const router = useRouter()
-  const [username, setUsername] = useState('admin')
-  const [password, setPassword] = useState('adminpassword')
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
-  const [isWakingServer, setIsWakingServer] = useState(false)
 
   useEffect(() => {
     if (isLoggedIn()) {
@@ -23,119 +22,144 @@ export default function LoginPage() {
     e.preventDefault()
     setError(null)
     setLoading(true)
-    setIsWakingServer(false)
-
-    // Si la requête prend plus de 3.5 secondes, c'est que Render se réveille (Cold Start)
-    const wakeTimer = setTimeout(() => {
-      setIsWakingServer(true)
-    }, 3500)
 
     try {
       await adminApi.login({ username: username.trim(), password })
       window.location.replace('/admin/dashboard')
     } catch (err: any) {
-      setError(err.message || 'Identifiants invalides ou serveur injoignable. Veuillez réessayer.')
+      setError(err.message || 'Identifiants invalides. Veuillez vérifier votre nom d’utilisateur et mot de passe.')
     } finally {
-      clearTimeout(wakeTimer)
       setLoading(false)
-      setIsWakingServer(false)
     }
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#3A2A21] flex items-center justify-center p-4">
-      {/* Overlay decorations */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(58,44,31,0.5),rgba(20,15,10,0.9))] pointer-events-none" />
+    <div className="min-h-screen bg-[#F7F4EE] text-[#0F172A] flex items-center justify-center p-4 sm:p-6 relative overflow-hidden">
+      {/* Subtle luxury radial ambiance */}
+      <div className="pointer-events-none absolute -top-40 -left-40 size-[480px] rounded-full bg-[#C8960C]/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 -right-40 size-[480px] rounded-full bg-[#C17D59]/12 blur-3xl" />
 
-      <div className="relative w-full max-w-md bg-zinc-950/70 border border-[#E8DCCB]/10 p-8 rounded-2xl backdrop-blur-md shadow-2xl">
-        <div className="flex flex-col items-center text-center">
-          <div className="p-3 bg-[#E8DCCB]/10 border border-[#E8DCCB]/30 rounded-full mb-4">
-            <Gem className="size-8 text-[#C17D59]" />
-          </div>
-          <h1 className="font-heading text-3xl font-light tracking-wide">Artisanat Aschi</h1>
-          <p className="mt-2 text-xs uppercase tracking-[0.18em] text-[#C17D59] font-light">Espace d&apos;Administration</p>
-          <div className="mt-4 h-px w-12 bg-[#E8DCCB]/20" />
-        </div>
+      <div className="relative w-full max-w-md bg-white border border-[#E8DFD4] rounded-3xl shadow-[0_24px_64px_rgba(58,42,30,0.10)] overflow-hidden">
+        {/* Signature Maison Aschi gold accent bar */}
+        <div className="h-1.5 w-full bg-gradient-to-r from-[#3A2A1E] via-[#C8960C] to-[#C17D59]" />
 
-        {/* Credentials Helper Badge */}
-        <div className="mt-6 p-3 rounded-xl bg-[#E8DCCB]/10 border border-[#E8DCCB]/20 text-xs text-[#FAF7F2]/90 flex items-center justify-between">
-          <div className="space-y-0.5">
-            <p className="text-[10px] uppercase tracking-wider text-[#C17D59] font-bold">Identifiants configurés</p>
-            <p className="font-mono text-xs">admin <span className="text-[#FAF7F2]/40">/</span> adminpassword</p>
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              setUsername('admin')
-              setPassword('adminpassword')
-            }}
-            className="text-[10px] bg-[#E8DCCB]/20 hover:bg-[#E8DCCB]/30 text-[#FAF7F2] px-2.5 py-1 rounded-md transition-colors font-medium cursor-pointer"
-          >
-            Rétablir
-          </button>
-        </div>
-
-        {error && (
-          <div className="mt-4 p-4 rounded-lg bg-red-950/40 border border-red-500/30 flex gap-3 text-sm text-red-300">
-            <AlertCircle className="size-5 shrink-0" />
-            <p>{error}</p>
-          </div>
-        )}
-
-        {isWakingServer && (
-          <div className="mt-4 p-3 rounded-lg bg-amber-950/40 border border-amber-500/30 flex items-center gap-2.5 text-xs text-amber-200">
-            <div className="size-3 border-2 border-amber-300 border-t-transparent rounded-full animate-spin shrink-0" />
-            <p>Démarrage du serveur sécurisé Render en cours... Veuillez patienter quelques secondes.</p>
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="mt-6 space-y-5">
-          <div className="space-y-1.5">
-            <label className="text-xs uppercase tracking-wider text-[#3A2A21]/60 font-medium">Nom d&apos;utilisateur</label>
-            <div className="relative">
-              <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-[#3A2A21]/40">
-                <User className="size-4.5" />
-              </span>
-              <input
-                type="text"
-                required
-                placeholder="Ex: admin"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                className="w-full bg-[#FAF7F2]/30 border border-[#E8DCCB]/10 focus:border-[#E8DCCB]/50 rounded-lg py-3 pl-11 pr-4 text-sm text-[#3A2A21] placeholder-ivory/30 outline-none transition-colors"
-              />
+        <div className="p-8 sm:p-10">
+          {/* Header */}
+          <div className="flex flex-col items-center text-center">
+            <div className="size-14 rounded-2xl bg-gradient-to-br from-[#3A2A1E] via-[#5C3D28] to-[#C8960C] flex items-center justify-center text-white shadow-[0_10px_25px_rgba(58,42,30,0.22)] mb-4">
+              <Gem className="size-7" />
             </div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF0E6] border border-[#E8DFD4] text-[#996515] text-[10px] font-bold uppercase tracking-[0.2em] mb-2">
+              <ShieldCheck className="size-3 text-[#C8960C]" />
+              Accès Sécurisé
+            </span>
+            <h1 className="font-serif text-3xl font-bold tracking-tight text-[#1E1510]">
+              Artisanat Aschi
+            </h1>
+            <p className="mt-1.5 text-xs text-[#64748B]">
+              Connectez-vous pour accéder à votre espace d&apos;administration
+            </p>
           </div>
 
-          <div className="space-y-1.5">
-            <label className="text-xs uppercase tracking-wider text-[#3A2A21]/60 font-medium">Mot de passe</label>
-            <div className="relative">
-              <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-[#3A2A21]/40">
-                <Lock className="size-4.5" />
-              </span>
-              <input
-                type="password"
-                required
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-[#FAF7F2]/30 border border-[#E8DCCB]/10 focus:border-[#E8DCCB]/50 rounded-lg py-3 pl-11 pr-4 text-sm text-[#3A2A21] placeholder-ivory/30 outline-none transition-colors"
-              />
+          {/* Error alert */}
+          {error && (
+            <div className="mt-6 p-3.5 rounded-xl bg-red-50 border border-red-200 flex items-start gap-2.5 text-xs text-red-700">
+              <AlertCircle className="size-4 shrink-0 mt-0.5 text-red-500" />
+              <p className="leading-relaxed font-medium">{error}</p>
             </div>
+          )}
+
+          {/* Login Form */}
+          <form onSubmit={handleSubmit} className="mt-7 space-y-5" autoComplete="on">
+            <div className="space-y-1.5">
+              <label
+                htmlFor="admin-username"
+                className="text-[11px] uppercase tracking-wider text-[#475569] font-bold block"
+              >
+                Identifiant
+              </label>
+              <div className="relative">
+                <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-[#8C7A6B]">
+                  <User className="size-4" />
+                </span>
+                <input
+                  id="admin-username"
+                  name="username"
+                  type="text"
+                  required
+                  autoComplete="username"
+                  placeholder="Entrez votre identifiant"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  className="w-full bg-[#FAF8F5] border border-[#E2DBD0] focus:border-[#C8960C] focus:bg-white focus:ring-4 focus:ring-[#C8960C]/10 rounded-xl py-3 pl-10 pr-4 text-sm text-[#0F172A] placeholder:text-[#94A3B8] outline-none transition-all"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor="admin-password"
+                className="text-[11px] uppercase tracking-wider text-[#475569] font-bold block"
+              >
+                Mot de passe
+              </label>
+              <div className="relative">
+                <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-[#8C7A6B]">
+                  <Lock className="size-4" />
+                </span>
+                <input
+                  id="admin-password"
+                  name="password"
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  autoComplete="current-password"
+                  placeholder="••••••••••••"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full bg-[#FAF8F5] border border-[#E2DBD0] focus:border-[#C8960C] focus:bg-white focus:ring-4 focus:ring-[#C8960C]/10 rounded-xl py-3 pl-10 pr-11 text-sm text-[#0F172A] placeholder:text-[#94A3B8] outline-none transition-all"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                  className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-[#8C7A6B] hover:text-[#0F172A] transition-colors cursor-pointer"
+                >
+                  {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full mt-2 rounded-xl bg-gradient-to-r from-[#2B1D14] via-[#3A2A1E] to-[#523828] hover:from-[#C17D59] hover:via-[#C8960C] hover:to-[#B8860B] py-3.5 px-5 text-xs font-bold uppercase tracking-[0.16em] text-white transition-all duration-300 disabled:opacity-50 cursor-pointer shadow-[0_8px_22px_rgba(58,42,30,0.22)] hover:shadow-[0_10px_28px_rgba(200,150,12,0.32)] flex items-center justify-center gap-2 active:scale-[0.99]"
+            >
+              {loading ? (
+                <>
+                  <span className="size-4 rounded-full border-2 border-white/40 border-t-white animate-spin" />
+                  <span>Connexion en cours...</span>
+                </>
+              ) : (
+                <>
+                  <span>Se connecter</span>
+                  <ArrowRight className="size-4" />
+                </>
+              )}
+            </button>
+          </form>
+
+          <div className="mt-8 pt-6 border-t border-[#E8DFD4] flex items-center justify-between text-[11px] text-[#78695C]">
+            <span className="uppercase tracking-widest font-semibold text-[10px]">
+              Maison Fondée en 1960
+            </span>
+            <Link
+              href="/"
+              className="font-semibold text-[#C17D59] hover:text-[#996515] transition-colors"
+            >
+              ← Retour au site
+            </Link>
           </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full mt-6 rounded-lg bg-[#E8DCCB] hover:bg-[#E8DCCB]/95 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-walnut transition-all disabled:opacity-50 cursor-pointer shadow-lg hover:shadow-[#E8DCCB]/20"
-          >
-            {loading ? 'Connexion en cours...' : 'Se connecter (Admin)'}
-          </button>
-        </form>
-
-        <p className="mt-8 text-center text-[10px] text-[#3A2A21]/40 uppercase tracking-widest font-mono">
-          Depuis 1960 — Atelier de Sculpture d&apos;Art
-        </p>
+        </div>
       </div>
     </div>
   )

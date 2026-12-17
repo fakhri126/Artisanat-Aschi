@@ -117,13 +117,13 @@ export default function ImageVariantManager({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between pb-2 border-b border-[#3A2E24]">
+      <div className="flex items-center justify-between pb-2 border-b border-[#E8DFD4]">
         <div>
-          <h3 className="text-sm font-bold text-[#F5F0E8] uppercase tracking-wider flex items-center gap-2">
+          <h3 className="text-sm font-bold text-[#1E1510] uppercase tracking-wider flex items-center gap-2">
             <Palette className="size-4 text-[#C8794D]" />
             <span>Nuancier &amp; Variantes Photos du Modèle</span>
           </h3>
-          <p className="text-xs text-[#D9C8AE]/70">
+          <p className="text-xs text-[#64748B]">
             La 1ère photo est l&apos;originale d&apos;atelier. Ajoutez d&apos;autres photos ou rendus de teintes (Bleu, Noir, Blanc, etc.).
           </p>
         </div>
@@ -148,8 +148,8 @@ export default function ImageVariantManager({
               animate={{ opacity: 1, y: 0 }}
               className={`rounded-2xl border p-3.5 sm:p-4 space-y-3 transition-all ${
                 isOriginal
-                  ? 'border-[#C8794D]/40 bg-[#2A211A] shadow-md'
-                  : 'border-[#3A2E24] bg-[#211A15]'
+                  ? 'border-[#C8794D]/40 bg-[#FAF8F5] shadow-md'
+                  : 'border-[#E8DFD4] bg-white'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -157,7 +157,7 @@ export default function ImageVariantManager({
                   <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                     isOriginal 
                       ? 'bg-[#C8794D] text-white' 
-                      : 'bg-white/10 text-[#D9C8AE]'
+                      : 'bg-[#FAF8F5] text-[#334155]'
                   }`}>
                     {isOriginal ? 'Photo Principale (Original Atelier)' : `Variante ${idx + 1}`}
                   </span>
@@ -173,7 +173,7 @@ export default function ImageVariantManager({
                   <button
                     type="button"
                     onClick={() => removeVariant(idx)}
-                    className="p-1 rounded-md text-red-400/70 hover:text-red-300 hover:bg-red-500/10 transition-colors cursor-pointer"
+                    className="p-1 rounded-md text-red-600 hover:text-red-700 hover:bg-red-500/10 transition-colors cursor-pointer"
                     title="Supprimer cette variante"
                   >
                     <X className="size-4" />
@@ -184,7 +184,7 @@ export default function ImageVariantManager({
               <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-start">
                 {/* Thumbnail Preview Area */}
                 <div className="md:col-span-3">
-                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#15120F] border border-[#3A2E24] flex items-center justify-center group shadow-inner">
+                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#FAF8F5] border border-[#E8DFD4] flex items-center justify-center group shadow-inner">
                     {v.imageUrl ? (
                       <>
                         <img 
@@ -198,7 +198,7 @@ export default function ImageVariantManager({
                         </div>
                       </>
                     ) : (
-                      <div className="flex flex-col items-center justify-center p-2 text-center text-[#D9C8AE]/40">
+                      <div className="flex flex-col items-center justify-center p-2 text-center text-[#94A3B8]">
                         <ImageIcon className="size-6 mb-1 text-[#C8794D]/40" />
                         <span className="text-[9px] uppercase tracking-wider">Aucune image</span>
                       </div>
@@ -214,9 +214,9 @@ export default function ImageVariantManager({
                       placeholder="Coller l'URL de l'image ou téléversez une photo..."
                       value={v.imageUrl}
                       onChange={e => updateUrl(idx, e.target.value)}
-                      className="flex-1 bg-[#15120F] border border-[#3A2E24] focus:border-[#C8794D] rounded-xl px-3 py-2 text-xs text-[#F5F0E8] placeholder:text-[#D9C8AE]/40 outline-none transition-colors"
+                      className="flex-1 bg-[#FAF8F5] border border-[#E8DFD4] focus:border-[#C8794D] rounded-xl px-3 py-2 text-xs text-[#1E1510] placeholder:text-[#94A3B8] outline-none transition-colors"
                     />
-                    <label className="inline-flex items-center gap-1.5 bg-[#2A211A] hover:bg-[#322820] border border-[#3A2E24] text-[#D9C8AE] hover:text-[#F5F0E8] px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-all shrink-0 shadow-sm">
+                    <label className="inline-flex items-center gap-1.5 bg-[#FAF8F5] hover:bg-[#EFECE6] border border-[#E8DFD4] text-[#334155] hover:text-[#1E1510] px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-all shrink-0 shadow-sm">
                       <Upload className="size-3.5 text-[#C8794D]" />
                       {uploading === idx ? 'Chargement...' : 'Parcourir'}
                       <input
@@ -230,7 +230,7 @@ export default function ImageVariantManager({
 
                   {/* Preset Selector */}
                   <div>
-                    <p className="text-[10px] uppercase tracking-wider text-[#D9C8AE]/70 font-bold mb-1.5 flex items-center gap-1">
+                    <p className="text-[10px] uppercase tracking-wider text-[#64748B] font-bold mb-1.5 flex items-center gap-1">
                       <span>Associer le libellé client :</span>
                     </p>
                     <div className="flex flex-wrap gap-1.5">
@@ -249,12 +249,12 @@ export default function ImageVariantManager({
                             }}
                             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[10px] font-semibold transition-all cursor-pointer ${
                               isSelected
-                                ? 'border-[#C8794D] bg-[#C8794D]/20 text-[#F5F0E8] shadow-sm'
-                                : 'border-[#3A2E24] bg-[#15120F] text-[#D9C8AE]/70 hover:border-[#3A2E24]/80 hover:text-[#F5F0E8]'
+                                ? 'border-[#C8794D] bg-[#C8794D]/20 text-[#1E1510] shadow-sm'
+                                : 'border-[#E8DFD4] bg-[#FAF8F5] text-[#64748B] hover:border-[#E8DFD4] hover:text-[#1E1510]'
                             }`}
                           >
                             {preset.hex && preset.label !== 'Original' && (
-                              <div className="size-2.5 rounded-full border border-white/30" style={{ backgroundColor: preset.hex }} />
+                              <div className="size-2.5 rounded-full border border-[#E2DBD0]" style={{ backgroundColor: preset.hex }} />
                             )}
                             {preset.label}
                           </button>
@@ -271,7 +271,7 @@ export default function ImageVariantManager({
                           setCustomLabels(prev => ({ ...prev, [idx]: val }))
                           updateLabel(idx, val)
                         }}
-                        className="mt-2 w-full bg-[#15120F] border border-[#3A2E24] focus:border-[#C8794D] rounded-xl px-3 py-1.5 text-xs text-[#F5F0E8] outline-none"
+                        className="mt-2 w-full bg-[#FAF8F5] border border-[#E8DFD4] focus:border-[#C8794D] rounded-xl px-3 py-1.5 text-xs text-[#1E1510] outline-none"
                       />
                     )}
                   </div>

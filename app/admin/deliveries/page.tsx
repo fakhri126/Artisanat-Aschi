@@ -195,7 +195,7 @@ const DeliveryRow = memo(function DeliveryRow({
   return (
     <tr className="hover:bg-[#FAF8F5]/80 transition-colors group">
       <td className="p-4 pl-6">
-        <div className="relative size-16 rounded-xl overflow-hidden bg-[#241812] border border-[#E8DFD4] shadow-2xs shrink-0 group-hover:border-[#C8794D] transition-colors">
+        <div className="relative size-16 rounded-xl overflow-hidden bg-[#FAF8F5] border border-[#E8DFD4] shadow-2xs shrink-0 group-hover:border-[#C8794D] transition-colors">
           <img 
             src={formatImageUrl(coverImage, '/images/bg-weekly-delivery-2.jpg')} 
             alt={delivery.title} 
@@ -203,7 +203,7 @@ const DeliveryRow = memo(function DeliveryRow({
             onError={(e) => { (e.target as HTMLImageElement).src = '/images/bg-weekly-delivery-2.jpg' }}
           />
           {total > 1 && (
-            <span className="absolute bottom-1 right-1 bg-black/80 text-white font-mono text-[9px] font-bold px-1.5 py-0.2 rounded-md border border-white/20">
+            <span className="absolute bottom-1 right-1 bg-black/80 text-white font-mono text-[9px] font-bold px-1.5 py-0.2 rounded-md border border-[#E2DBD0]">
               +{total - 1}
             </span>
           )}
@@ -353,15 +353,15 @@ function DeliveryModal({
       <motion.div 
         initial={{ opacity: 0, scale: 0.96, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        className="bg-[#1E1712] border border-[#3A2E24] text-[#F5F0E8] w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
+        className="bg-white border border-[#E8DFD4] text-[#1E1510] w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
       >
-        <div className="flex items-center justify-between p-5 border-b border-[#3A2E24] bg-[#16120E]">
+        <div className="flex items-center justify-between p-5 border-b border-[#E8DFD4] bg-[#FAF8F5]">
           <div>
             <span className="text-[10px] uppercase font-bold text-[#C8794D] tracking-wider">
               {form.id ? 'Édition de Livraison' : 'Nouvelle Fiche de Livraison'}
             </span>
             <h2 className="text-xl font-heading font-bold text-white flex items-center gap-2">
-              <Truck className="size-4 text-[#F2BD52]" />
+              <Truck className="size-4 text-[#996515]" />
               {form.id ? form.title : 'Ajouter une livraison chez un client'}
             </h2>
           </div>
@@ -371,18 +371,18 @@ function DeliveryModal({
         </div>
 
         <div className="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs">
-          {error && <div className="p-3 bg-red-950/60 border border-red-500/50 rounded-xl text-red-200 text-xs">{error}</div>}
+          {error && <div className="p-3 bg-red-50 border border-red-500/50 rounded-xl text-red-200 text-xs">{error}</div>}
 
           <form id="delivery-form" onSubmit={handleSubmit} className="space-y-4">
             
             {/* Gallery Upload */}
-            <div className="bg-[#15120F] p-4 rounded-2xl border border-[#3A2E24] space-y-3">
+            <div className="bg-[#FAF8F5] p-4 rounded-2xl border border-[#E8DFD4] space-y-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-xs font-bold uppercase text-[#F2BD52] tracking-wider flex items-center gap-1.5">
+                  <h3 className="text-xs font-bold uppercase text-[#996515] tracking-wider flex items-center gap-1.5">
                     <ImageIcon className="size-3.5" /> Photos ({form.images.length})
                   </h3>
-                  <p className="text-[11px] text-[#D9C8AE]/70">
+                  <p className="text-[11px] text-[#64748B]">
                     Ajoutez une ou plusieurs photos. La 1ère sera la couverture.
                   </p>
                 </div>
@@ -400,7 +400,7 @@ function DeliveryModal({
               </div>
 
               {uploading && (
-                <div className="p-2.5 bg-[#211A15] border border-[#C8794D]/40 rounded-xl text-[#F2BD52] flex items-center gap-2">
+                <div className="p-2.5 bg-white border border-[#C8794D]/40 rounded-xl text-[#996515] flex items-center gap-2">
                   <div className="size-3.5 animate-spin rounded-full border-2 border-[#F2BD52] border-t-transparent" />
                   <span>{uploadProgress || 'Envoi en cours...'}</span>
                 </div>
@@ -409,16 +409,16 @@ function DeliveryModal({
               {form.images.length === 0 ? (
                 <div 
                   onClick={() => fileInputRef.current?.click()}
-                  className="p-7 border-2 border-dashed border-[#3A2E24] hover:border-[#C8794D]/60 rounded-xl text-center cursor-pointer transition-colors bg-[#1A1410]"
+                  className="p-7 border-2 border-dashed border-[#E8DFD4] hover:border-[#C8794D]/60 rounded-xl text-center cursor-pointer transition-colors bg-white"
                 >
-                  <ImageIcon className="size-7 mx-auto text-[#D9C8AE]/40 mb-1.5" />
-                  <p className="text-xs text-[#F5F0E8] font-semibold">Sélectionnez une ou plusieurs photos</p>
-                  <p className="text-[10px] text-[#D9C8AE]/60 mt-0.5">Formats acceptés : JPG, PNG, WEBP (Photos uniquement)</p>
+                  <ImageIcon className="size-7 mx-auto text-[#94A3B8] mb-1.5" />
+                  <p className="text-xs text-[#1E1510] font-semibold">Sélectionnez une ou plusieurs photos</p>
+                  <p className="text-[10px] text-[#64748B] mt-0.5">Formats acceptés : JPG, PNG, WEBP (Photos uniquement)</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
                   {form.images.map((img, idx) => (
-                    <div key={idx} className="relative aspect-square rounded-xl overflow-hidden bg-[#241812] border border-[#3A2E24] group shadow-xs">
+                    <div key={idx} className="relative aspect-square rounded-xl overflow-hidden bg-[#FAF8F5] border border-[#E8DFD4] group shadow-xs">
                       <img src={formatImageUrl(img)} alt="" className="size-full object-cover" />
                       {idx === 0 ? (
                         <div className="absolute top-1.5 left-1.5 bg-[#C8794D] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md flex items-center gap-1 shadow-md">
@@ -451,34 +451,34 @@ function DeliveryModal({
             <div className="space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="block text-[10px] uppercase font-bold text-[#F2BD52] mb-1">Titre de la livraison *</label>
+                  <label className="block text-[10px] uppercase font-bold text-[#996515] mb-1">Titre de la livraison *</label>
                   <input
                     type="text"
                     value={form.title}
                     onChange={e => setForm(prev => ({ ...prev, title: e.target.value }))}
                     placeholder="Ex: Livraison d'une table basse sculptée à La Marsa"
-                    className="w-full bg-[#15120F] border border-[#3A2E24] focus:border-[#C8794D] rounded-xl px-3.5 py-2.5 text-xs text-[#F5F0E8] outline-none"
+                    className="w-full bg-[#FAF8F5] border border-[#E8DFD4] focus:border-[#C8794D] rounded-xl px-3.5 py-2.5 text-xs text-[#1E1510] outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase font-bold text-[#F2BD52] mb-1">Date *</label>
+                  <label className="block text-[10px] uppercase font-bold text-[#996515] mb-1">Date *</label>
                   <input
                     type="date"
                     value={form.deliveryDate}
                     onChange={e => setForm(prev => ({ ...prev, deliveryDate: e.target.value }))}
-                    className="w-full bg-[#15120F] border border-[#3A2E24] focus:border-[#C8794D] rounded-xl px-3 py-2.5 text-xs text-[#F5F0E8] outline-none"
+                    className="w-full bg-[#FAF8F5] border border-[#E8DFD4] focus:border-[#C8794D] rounded-xl px-3 py-2.5 text-xs text-[#1E1510] outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[10px] uppercase font-bold text-[#F2BD52] mb-1">Description &amp; Détails</label>
+                <label className="block text-[10px] uppercase font-bold text-[#996515] mb-1">Description &amp; Détails</label>
                 <textarea
                   rows={3}
                   value={form.description}
                   onChange={e => setForm(prev => ({ ...prev, description: e.target.value }))}
                   placeholder="Décrivez l'objet livré, l'essence de bois, l'intégration chez le client..."
-                  className="w-full bg-[#15120F] border border-[#3A2E24] focus:border-[#C8794D] rounded-xl p-3 text-xs text-[#F5F0E8] outline-none leading-relaxed"
+                  className="w-full bg-[#FAF8F5] border border-[#E8DFD4] focus:border-[#C8794D] rounded-xl p-3 text-xs text-[#1E1510] outline-none leading-relaxed"
                 />
               </div>
             </div>
@@ -486,12 +486,12 @@ function DeliveryModal({
           </form>
         </div>
 
-        <div className="p-4 border-t border-[#3A2E24] bg-[#16120E] flex justify-end gap-2.5">
+        <div className="p-4 border-t border-[#E8DFD4] bg-[#FAF8F5] flex justify-end gap-2.5">
           <button
             type="button"
             onClick={onClose}
             disabled={saving || uploading}
-            className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-[#D9C8AE] font-semibold cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[#FAF8F5] hover:bg-[#EFECE6] text-xs text-[#334155] font-semibold cursor-pointer"
           >
             Annuler
           </button>

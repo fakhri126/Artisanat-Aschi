@@ -430,20 +430,20 @@ export default function CatalogTab() {
   }, [products, searchQuery, filterCategory, filterColor, filterDimension])
 
   return (
-    <div className="space-y-6 text-[#F5F0E8] text-left">
+    <div className="space-y-6 text-[#1E1510] text-left">
       
       {/* ─── Showroom Toolbar ──────────────────────────────────────────────── */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-[#211A15] p-4 rounded-2xl border border-[#3A2E24]">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-[#E8DFD4]">
         <div className="flex items-center gap-2">
-          <span className="text-xs uppercase font-bold text-[#F2BD52] tracking-wider">Catalogue Showroom</span>
-          <span className="text-xs text-[#D9C8AE]/50">•</span>
-          <span className="text-xs text-[#D9C8AE]/70">{products.length} modèles actifs</span>
+          <span className="text-xs uppercase font-bold text-[#996515] tracking-wider">Catalogue Showroom</span>
+          <span className="text-xs text-[#64748B]">•</span>
+          <span className="text-xs text-[#64748B]">{products.length} modèles actifs</span>
         </div>
 
         <div className="flex items-center gap-2.5 flex-wrap">
           <button
             onClick={() => setCatModal({ open: true, item: null, name: '' })}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1A1410] hover:bg-[#2A211A] border border-[#3A2E24] px-3.5 py-2 text-xs font-semibold text-[#D9C8AE] cursor-pointer shadow-xs"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-white hover:bg-[#FAF8F5] border border-[#E8DFD4] px-3.5 py-2 text-xs font-semibold text-[#334155] cursor-pointer shadow-xs"
           >
             <FolderPlus className="size-3.5 text-[#B89555]" />
             <span>Gérer Catégories</span>
@@ -451,7 +451,7 @@ export default function CatalogTab() {
 
           <button
             onClick={() => setColorModal({ open: true, item: null, name: '', hex: '#C8794D' })}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1A1410] hover:bg-[#2A211A] border border-[#3A2E24] px-3.5 py-2 text-xs font-semibold text-[#D9C8AE] cursor-pointer shadow-xs"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-white hover:bg-[#FAF8F5] border border-[#E8DFD4] px-3.5 py-2 text-xs font-semibold text-[#334155] cursor-pointer shadow-xs"
           >
             <Palette className="size-3.5 text-[#B89555]" />
             <span>Nuancier &amp; Couleurs</span>
@@ -459,7 +459,7 @@ export default function CatalogTab() {
 
           <button
             onClick={reorderAllCategories}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1A1410] hover:bg-[#2A211A] border border-[#3A2E24] px-3.5 py-2 text-xs font-semibold text-[#D9C8AE] cursor-pointer shadow-xs"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-white hover:bg-[#FAF8F5] border border-[#E8DFD4] px-3.5 py-2 text-xs font-semibold text-[#334155] cursor-pointer shadow-xs"
             title="Harmoniser les numéros de modèles de 01 à N"
           >
             <ListOrdered className="size-3.5 text-[#B89555]" />
@@ -477,16 +477,16 @@ export default function CatalogTab() {
       </div>
 
       {/* ─── Search & Filters Ribbon ───────────────────────────────────────── */}
-      <div className="bg-[#211A15] p-4 sm:p-5 rounded-2xl border border-[#3A2E24] space-y-4 shadow-sm">
+      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E8DFD4] space-y-4 shadow-sm">
         <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
           <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-[#D9C8AE]/50" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-[#64748B]" />
             <input
               type="text"
               placeholder="Rechercher par nom (ex: Modèle 02), référence, ID (#42)..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full bg-[#15120F] border border-[#3A2E24] focus:border-[#C8794D] rounded-xl pl-10 pr-4 py-2.5 text-xs text-[#F5F0E8] placeholder:text-[#D9C8AE]/40 outline-none"
+              className="w-full bg-[#FAF8F5] border border-[#E8DFD4] focus:border-[#C8794D] rounded-xl pl-10 pr-4 py-2.5 text-xs text-[#1E1510] placeholder:text-[#94A3B8] outline-none"
             />
           </div>
 
@@ -494,7 +494,7 @@ export default function CatalogTab() {
             <select
               value={filterColor}
               onChange={e => setFilterColor(e.target.value)}
-              className="bg-[#15120F] border border-[#3A2E24] rounded-xl px-3 py-2 text-xs text-[#D9C8AE] outline-none"
+              className="bg-[#FAF8F5] border border-[#E8DFD4] rounded-xl px-3 py-2 text-xs text-[#334155] outline-none"
             >
               <option value="Tout">Toutes les teintes</option>
               {COLOR_PRESETS.filter(p => p.label !== 'Original' && p.label !== 'Autre…').map(c => (
@@ -508,7 +508,7 @@ export default function CatalogTab() {
             <select
               value={filterDimension}
               onChange={e => setFilterDimension(e.target.value)}
-              className="bg-[#15120F] border border-[#3A2E24] rounded-xl px-3 py-2 text-xs text-[#D9C8AE] outline-none"
+              className="bg-[#FAF8F5] border border-[#E8DFD4] rounded-xl px-3 py-2 text-xs text-[#334155] outline-none"
             >
               <option value="Tout">Toutes dimensions</option>
               {QUICK_DIMENSIONS.map(d => (
@@ -519,7 +519,7 @@ export default function CatalogTab() {
             {(searchQuery || filterCategory !== 'Tout' || filterColor !== 'Tout' || filterDimension !== 'Tout') && (
               <button
                 onClick={() => { setSearchQuery(''); setFilterCategory('Tout'); setFilterColor('Tout'); setFilterDimension('Tout'); }}
-                className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-[#D9C8AE] transition-colors cursor-pointer"
+                className="px-3 py-2 rounded-xl bg-[#FAF8F5] hover:bg-[#EFECE6] text-xs text-[#334155] transition-colors cursor-pointer"
               >
                 Réinitialiser
               </button>
@@ -528,11 +528,11 @@ export default function CatalogTab() {
         </div>
 
         {/* Category Ribbon */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none pt-1 border-t border-[#3A2E24]/60">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none pt-1 border-t border-[#E8DFD4]">
           <button
             onClick={() => setFilterCategory('Tout')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-all cursor-pointer ${
-              filterCategory === 'Tout' ? 'bg-[#C8794D] text-white shadow-sm' : 'bg-[#15120F] text-[#D9C8AE]/70 hover:text-[#F5F0E8] border border-[#3A2E24]'
+              filterCategory === 'Tout' ? 'bg-[#C8794D] text-white shadow-sm' : 'bg-[#FAF8F5] text-[#64748B] hover:text-[#1E1510] border border-[#E8DFD4]'
             }`}
           >
             <span>Toutes les créations</span>
@@ -548,7 +548,7 @@ export default function CatalogTab() {
                 key={c.id}
                 onClick={() => setFilterCategory(c.name)}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-all cursor-pointer ${
-                  active ? 'bg-[#C8794D] text-white shadow-sm' : 'bg-[#15120F] text-[#D9C8AE]/70 hover:text-[#F5F0E8] border border-[#3A2E24]'
+                  active ? 'bg-[#C8794D] text-white shadow-sm' : 'bg-[#FAF8F5] text-[#64748B] hover:text-[#1E1510] border border-[#E8DFD4]'
                 }`}
               >
                 <Icon className="size-3 text-[#B89555]" />
@@ -562,12 +562,12 @@ export default function CatalogTab() {
 
       {/* ─── Showroom Grid ─────────────────────────────────────────────────── */}
       {loading ? (
-        <div className="py-24 text-center text-[#D9C8AE]/60">
+        <div className="py-24 text-center text-[#64748B]">
           <div className="size-10 animate-spin rounded-full border-4 border-[#C8794D] border-t-transparent mx-auto mb-3" />
           <p className="text-xs uppercase tracking-widest font-semibold">Chargement des modèles...</p>
         </div>
       ) : filteredProducts.length === 0 ? (
-        <div className="py-20 text-center text-[#D9C8AE]/50 bg-[#211A15] rounded-3xl border border-[#3A2E24] p-8 space-y-2">
+        <div className="py-20 text-center text-[#64748B] bg-white rounded-3xl border border-[#E8DFD4] p-8 space-y-2">
           <p className="text-sm">Aucun modèle ne correspond à vos critères.</p>
           <button onClick={openCreateModal} className="text-xs text-[#C8794D] hover:underline font-semibold cursor-pointer">
             + Ajouter un modèle pour cette sélection
@@ -592,11 +592,11 @@ export default function CatalogTab() {
       {/* Floating Bulk Actions */}
       {selectedIds.length > 0 && (
         <div className="fixed bottom-6 inset-x-0 z-40 flex justify-center px-4">
-          <div className="bg-[#1A1410] border border-[#C8794D] rounded-full px-5 py-2.5 shadow-2xl flex items-center gap-4 text-xs">
-            <span className="font-bold text-[#F5F0E8]">{selectedIds.length} sélectionné(s)</span>
+          <div className="bg-white border border-[#C8794D] rounded-full px-5 py-2.5 shadow-2xl flex items-center gap-4 text-xs">
+            <span className="font-bold text-[#1E1510]">{selectedIds.length} sélectionné(s)</span>
             <button
               onClick={() => setSelectedIds(selectedIds.length === filteredProducts.length ? [] : filteredProducts.map(p => p.id))}
-              className="text-[#D9C8AE] hover:underline cursor-pointer"
+              className="text-[#334155] hover:underline cursor-pointer"
             >
               {selectedIds.length === filteredProducts.length ? 'Tout désélectionner' : 'Tout sélectionner'}
             </button>
@@ -715,8 +715,8 @@ const ProductCard = memo(function ProductCard({
 
   return (
     <div
-      className={`bg-[#211A15] rounded-2xl border overflow-hidden flex flex-col justify-between transition-all group ${
-        isSelected ? 'border-[#C8794D] ring-2 ring-[#C8794D]/40' : 'border-[#3A2E24] hover:border-[#C8794D]/60'
+      className={`bg-white rounded-2xl border overflow-hidden flex flex-col justify-between transition-all group ${
+        isSelected ? 'border-[#C8794D] ring-2 ring-[#C8794D]/40' : 'border-[#E8DFD4] hover:border-[#C8794D]/60'
       }`}
     >
       <div className="relative aspect-[4/3] bg-black/60 overflow-hidden">
@@ -727,7 +727,7 @@ const ProductCard = memo(function ProductCard({
           onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder.png' }}
         />
         <div className="absolute top-2 left-2 flex gap-1 items-center">
-          <span className="font-mono text-[9px] bg-black/80 text-[#F2BD52] px-1.5 py-0.5 rounded border border-[#E6A635]/30">
+          <span className="font-mono text-[9px] bg-black/80 text-[#996515] px-1.5 py-0.5 rounded border border-[#E8DFD4]">
             #{product.id}
           </span>
         </div>
@@ -735,13 +735,13 @@ const ProductCard = memo(function ProductCard({
           type="button"
           onClick={onToggleSelect}
           className={`absolute top-2 right-2 size-5 rounded-full border flex items-center justify-center cursor-pointer transition-colors ${
-            isSelected ? 'bg-[#C8794D] border-[#C8794D] text-white' : 'bg-black/50 border-white/40 text-transparent hover:border-white'
+            isSelected ? 'bg-[#C8794D] border-[#C8794D] text-white' : 'bg-black/50 border-[#E2DBD0] text-transparent hover:border-white'
           }`}
         >
           <Check className="size-3" />
         </button>
         {product.dimensions && (
-          <span className="absolute bottom-1.5 right-1.5 text-[9px] bg-black/80 text-[#D9C8AE] px-1.5 py-0.5 rounded">
+          <span className="absolute bottom-1.5 right-1.5 text-[9px] bg-black/80 text-[#334155] px-1.5 py-0.5 rounded">
             {product.dimensions}
           </span>
         )}
@@ -752,26 +752,26 @@ const ProductCard = memo(function ProductCard({
           <span className="text-[9.5px] uppercase font-bold tracking-wider text-[#C8794D] block truncate">
             {product.category?.name || 'Mobilier'}
           </span>
-          <h4 className="font-serif text-xs font-semibold text-[#F5F0E8] line-clamp-1" title={product.name}>
+          <h4 className="font-serif text-xs font-semibold text-[#1E1510] line-clamp-1" title={product.name}>
             {product.name}
           </h4>
           {product.color && (
             <div className="flex items-center gap-1.5 pt-0.5">
-              <div className="size-2 rounded-full border border-white/20" style={{ backgroundColor: colorHex }} />
-              <span className="text-[10px] text-[#D9C8AE]/70 truncate">{product.color}</span>
+              <div className="size-2 rounded-full border border-[#E2DBD0]" style={{ backgroundColor: colorHex }} />
+              <span className="text-[10px] text-[#64748B] truncate">{product.color}</span>
             </div>
           )}
         </div>
 
-        <div className="flex items-center justify-between pt-2 border-t border-white/5">
-          <span className="font-mono text-[10px] text-[#F2BD52] font-bold">
+        <div className="flex items-center justify-between pt-2 border-t border-[#E8DFD4]">
+          <span className="font-mono text-[10px] text-[#996515] font-bold">
             {product.price ? `${product.price} DT` : 'Sur devis'}
           </span>
           <div className="flex items-center gap-1">
-            <button onClick={onEdit} className="p-1 rounded-lg bg-white/5 hover:bg-white/15 text-[#D9C8AE] hover:text-white cursor-pointer" title="Modifier">
+            <button onClick={onEdit} className="p-1 rounded-lg bg-[#FAF8F5] hover:bg-[#EFECE6] text-[#475569] hover:text-[#1E1510] border border-[#E2DBD0] cursor-pointer" title="Modifier">
               <Edit2 className="size-3" />
             </button>
-            <button onClick={onDelete} className="p-1 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 cursor-pointer" title="Supprimer">
+            <button onClick={onDelete} className="p-1 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-600 cursor-pointer" title="Supprimer">
               <Trash2 className="size-3" />
             </button>
           </div>
@@ -809,23 +809,23 @@ function ProductModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 sm:p-4 backdrop-blur-md">
-      <div className="bg-[#1E1712] border border-[#3A2E24] w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
-        <header className="p-4 sm:p-5 border-b border-[#3A2E24] bg-[#16120E] flex items-center justify-between">
+      <div className="bg-white border border-[#E8DFD4] w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+        <header className="p-4 sm:p-5 border-b border-[#E8DFD4] bg-[#FAF8F5] flex items-center justify-between">
           <div>
             <span className="text-[10px] uppercase font-bold text-[#C8794D] tracking-wider">
               {form.id ? 'Édition de Modèle' : 'Nouveau Modèle'}
             </span>
-            <h3 className="font-serif text-lg font-bold text-[#F5F0E8]">
+            <h3 className="font-serif text-lg font-bold text-[#1E1510]">
               {form.id ? form.name : 'Ajouter une pièce au catalogue'}
             </h3>
           </div>
-          <button onClick={onClose} className="p-1 rounded-full text-white/60 hover:text-white cursor-pointer">
+          <button onClick={onClose} className="p-1 rounded-full text-[#64748B] hover:text-white cursor-pointer">
             <X className="size-5" />
           </button>
         </header>
 
         {/* Stepper Tabs */}
-        <div className="flex border-b border-[#3A2E24] bg-[#1A1410] text-xs">
+        <div className="flex border-b border-[#E8DFD4] bg-white text-xs">
           {[
             { s: 1, label: '1. Informations Générales' },
             { s: 2, label: '2. Nuancier & Photos' },
@@ -836,7 +836,7 @@ function ProductModal({
               type="button"
               onClick={() => onStepChange(item.s as any)}
               className={`flex-1 py-2.5 text-center font-semibold transition-colors cursor-pointer ${
-                step === item.s ? 'bg-[#C8794D] text-white' : 'text-[#D9C8AE]/60 hover:text-[#F5F0E8]'
+                step === item.s ? 'bg-[#C8794D] text-white' : 'text-[#64748B] hover:text-[#1E1510]'
               }`}
             >
               {item.label}
@@ -850,77 +850,77 @@ function ProductModal({
             <div className="space-y-3.5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] uppercase font-bold text-[#F2BD52] mb-1">Catégorie *</label>
+                  <label className="block text-[10px] uppercase font-bold text-[#996515] mb-1">Catégorie *</label>
                   <select
                     value={form.categoryId}
                     onChange={e => onFieldChange('categoryId', e.target.value)}
-                    className="w-full bg-[#15120F] border border-[#3A2E24] rounded-xl p-2.5 text-[#F5F0E8] outline-none"
+                    className="w-full bg-[#FAF8F5] border border-[#E8DFD4] rounded-xl p-2.5 text-[#1E1510] outline-none"
                   >
                     {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase font-bold text-[#F2BD52] mb-1">Nom du modèle *</label>
+                  <label className="block text-[10px] uppercase font-bold text-[#996515] mb-1">Nom du modèle *</label>
                   <input
                     type="text"
                     value={form.name}
                     onChange={e => onFieldChange('name', e.target.value)}
-                    className="w-full bg-[#15120F] border border-[#3A2E24] rounded-xl p-2.5 text-[#F5F0E8] outline-none font-semibold"
+                    className="w-full bg-[#FAF8F5] border border-[#E8DFD4] rounded-xl p-2.5 text-[#1E1510] outline-none font-semibold"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[10px] uppercase font-bold text-[#F2BD52] mb-1">Teinte Principale</label>
+                  <label className="block text-[10px] uppercase font-bold text-[#996515] mb-1">Teinte Principale</label>
                   <input
                     type="text"
                     value={form.color}
                     onChange={e => onFieldChange('color', e.target.value)}
                     placeholder="Ex: Noyer, Blanc..."
-                    className="w-full bg-[#15120F] border border-[#3A2E24] rounded-xl p-2.5 text-[#F5F0E8] outline-none"
+                    className="w-full bg-[#FAF8F5] border border-[#E8DFD4] rounded-xl p-2.5 text-[#1E1510] outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase font-bold text-[#F2BD52] mb-1">Dimensions</label>
+                  <label className="block text-[10px] uppercase font-bold text-[#996515] mb-1">Dimensions</label>
                   <input
                     type="text"
                     value={form.dimensions}
                     onChange={e => onFieldChange('dimensions', e.target.value)}
                     placeholder="Ex: 120 x 45 x 90 cm"
-                    className="w-full bg-[#15120F] border border-[#3A2E24] rounded-xl p-2.5 text-[#F5F0E8] outline-none"
+                    className="w-full bg-[#FAF8F5] border border-[#E8DFD4] rounded-xl p-2.5 text-[#1E1510] outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase font-bold text-[#F2BD52] mb-1">Prix indicatif (DT)</label>
+                  <label className="block text-[10px] uppercase font-bold text-[#996515] mb-1">Prix indicatif (DT)</label>
                   <input
                     type="number"
                     value={form.price}
                     onChange={e => onFieldChange('price', e.target.value)}
                     placeholder="Optionnel"
-                    className="w-full bg-[#15120F] border border-[#3A2E24] rounded-xl p-2.5 text-[#F5F0E8] outline-none"
+                    className="w-full bg-[#FAF8F5] border border-[#E8DFD4] rounded-xl p-2.5 text-[#1E1510] outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[10px] uppercase font-bold text-[#F2BD52] mb-1">Matériaux</label>
+                <label className="block text-[10px] uppercase font-bold text-[#996515] mb-1">Matériaux</label>
                 <input
                   type="text"
                   value={form.materials}
                   onChange={e => onFieldChange('materials', e.target.value)}
                   placeholder="Ex: Noyer massif & Céramique artisanale"
-                  className="w-full bg-[#15120F] border border-[#3A2E24] rounded-xl p-2.5 text-[#F5F0E8] outline-none"
+                  className="w-full bg-[#FAF8F5] border border-[#E8DFD4] rounded-xl p-2.5 text-[#1E1510] outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] uppercase font-bold text-[#F2BD52] mb-1">Description</label>
+                <label className="block text-[10px] uppercase font-bold text-[#996515] mb-1">Description</label>
                 <textarea
                   rows={3}
                   value={form.description}
                   onChange={e => onFieldChange('description', e.target.value)}
-                  className="w-full bg-[#15120F] border border-[#3A2E24] rounded-xl p-2.5 text-[#F5F0E8] outline-none leading-relaxed"
+                  className="w-full bg-[#FAF8F5] border border-[#E8DFD4] rounded-xl p-2.5 text-[#1E1510] outline-none leading-relaxed"
                 />
               </div>
             </div>
@@ -937,7 +937,7 @@ function ProductModal({
 
           {step === 3 && (
             <div className="space-y-4 text-center">
-              <div className="max-w-xs mx-auto bg-[#15120F] rounded-2xl border border-[#3A2E24] overflow-hidden text-left shadow-lg">
+              <div className="max-w-xs mx-auto bg-[#FAF8F5] rounded-2xl border border-[#E8DFD4] overflow-hidden text-left shadow-lg">
                 <div className="aspect-[4/3] bg-black/60 relative">
                   <img
                     src={form.imageVariants[0]?.imageUrl || '/placeholder.png'}
@@ -950,9 +950,9 @@ function ProductModal({
                   <span className="text-[10px] uppercase font-bold text-[#C8794D]">
                     {categories.find(c => c.id.toString() === form.categoryId)?.name || 'Mobilier'}
                   </span>
-                  <h4 className="font-serif text-sm font-bold text-[#F5F0E8]">{form.name}</h4>
-                  <p className="text-xs text-[#D9C8AE]/70">{form.description}</p>
-                  <p className="font-mono text-xs text-[#F2BD52] font-bold pt-1">{form.price ? `${form.price} DT` : 'Sur devis'}</p>
+                  <h4 className="font-serif text-sm font-bold text-[#1E1510]">{form.name}</h4>
+                  <p className="text-xs text-[#64748B]">{form.description}</p>
+                  <p className="font-mono text-xs text-[#996515] font-bold pt-1">{form.price ? `${form.price} DT` : 'Sur devis'}</p>
                 </div>
               </div>
             </div>
@@ -960,12 +960,12 @@ function ProductModal({
         </div>
 
         {/* Stepper Footer */}
-        <footer className="p-4 border-t border-[#3A2E24] bg-[#16120E] flex items-center justify-between">
+        <footer className="p-4 border-t border-[#E8DFD4] bg-[#FAF8F5] flex items-center justify-between">
           {step > 1 ? (
             <button
               type="button"
               onClick={() => onStepChange((step - 1) as any)}
-              className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#FAF8F5] hover:bg-[#EFECE6] text-xs font-semibold cursor-pointer"
             >
               Précédent
             </button>
@@ -1021,12 +1021,12 @@ function CategoryModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md">
-      <div className="bg-[#1E1712] border border-[#3A2E24] w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl p-6 space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-[#3A2E24]">
-          <h3 className="font-serif text-lg font-bold text-[#F5F0E8]">
+      <div className="bg-white border border-[#E8DFD4] w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl p-6 space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-[#E8DFD4]">
+          <h3 className="font-serif text-lg font-bold text-[#1E1510]">
             {state.item ? 'Modifier la catégorie' : 'Gestion des Catégories du Catalogue'}
           </h3>
-          <button onClick={onClose} className="text-white/60 hover:text-white cursor-pointer">
+          <button onClick={onClose} className="text-[#64748B] hover:text-white cursor-pointer">
             <X className="size-4" />
           </button>
         </div>
@@ -1037,9 +1037,9 @@ function CategoryModal({
             placeholder="Nom de la catégorie (ex: Commodes, Miroirs...)"
             value={state.name}
             onChange={e => onChangeName(e.target.value)}
-            className="w-full bg-[#15120F] border border-[#3A2E24] rounded-xl p-2.5 text-xs text-[#F5F0E8] outline-none"
+            className="w-full bg-[#FAF8F5] border border-[#E8DFD4] rounded-xl p-2.5 text-xs text-[#1E1510] outline-none"
           />
-          {state.error && <p className="text-xs text-red-400">{state.error}</p>}
+          {state.error && <p className="text-xs text-red-600">{state.error}</p>}
           <div className="flex justify-end gap-2">
             <button type="submit" disabled={state.saving} className="px-4 py-2 rounded-xl bg-[#C8794D] text-white font-bold text-xs cursor-pointer">
               {state.saving ? 'Envoi...' : state.item ? 'Mettre à jour' : 'Ajouter'}
@@ -1047,15 +1047,15 @@ function CategoryModal({
           </div>
         </form>
 
-        <div className="max-h-60 overflow-y-auto space-y-2 pt-2 border-t border-[#3A2E24]">
+        <div className="max-h-60 overflow-y-auto space-y-2 pt-2 border-t border-[#E8DFD4]">
           {categories.map(c => (
-            <div key={c.id} className="flex items-center justify-between p-2.5 rounded-xl bg-[#15120F] border border-[#3A2E24] text-xs">
-              <span className="font-semibold text-[#F5F0E8]">{c.name} ({categoryCounts[c.name] || 0})</span>
+            <div key={c.id} className="flex items-center justify-between p-2.5 rounded-xl bg-[#FAF8F5] border border-[#E8DFD4] text-xs">
+              <span className="font-semibold text-[#1E1510]">{c.name} ({categoryCounts[c.name] || 0})</span>
               <div className="flex items-center gap-1.5">
-                <button onClick={() => onSelectEdit(c)} className="p-1 text-[#D9C8AE] hover:text-white cursor-pointer" title="Modifier">
+                <button onClick={() => onSelectEdit(c)} className="p-1 text-[#334155] hover:text-white cursor-pointer" title="Modifier">
                   <Edit2 className="size-3" />
                 </button>
-                <button onClick={() => onDelete(c)} className="p-1 text-red-400 hover:text-red-300 cursor-pointer" title="Supprimer">
+                <button onClick={() => onDelete(c)} className="p-1 text-red-600 hover:text-red-700 cursor-pointer" title="Supprimer">
                   <Trash2 className="size-3" />
                 </button>
               </div>
@@ -1091,12 +1091,12 @@ function ColorModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md">
-      <div className="bg-[#1E1712] border border-[#3A2E24] w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl p-6 space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-[#3A2E24]">
-          <h3 className="font-serif text-lg font-bold text-[#F5F0E8]">
+      <div className="bg-white border border-[#E8DFD4] w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl p-6 space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-[#E8DFD4]">
+          <h3 className="font-serif text-lg font-bold text-[#1E1510]">
             {state.item ? 'Modifier la teinte' : 'Nuancier de l’Atelier'}
           </h3>
-          <button onClick={onClose} className="text-white/60 hover:text-white cursor-pointer">
+          <button onClick={onClose} className="text-[#64748B] hover:text-white cursor-pointer">
             <X className="size-4" />
           </button>
         </div>
@@ -1108,16 +1108,16 @@ function ColorModal({
               placeholder="Nom (ex: Vert Émeraude, Noyer Miel...)"
               value={state.name}
               onChange={e => onChangeName(e.target.value)}
-              className="flex-1 bg-[#15120F] border border-[#3A2E24] rounded-xl p-2.5 text-xs text-[#F5F0E8] outline-none"
+              className="flex-1 bg-[#FAF8F5] border border-[#E8DFD4] rounded-xl p-2.5 text-xs text-[#1E1510] outline-none"
             />
             <input
               type="color"
               value={state.hex}
               onChange={e => onChangeHex(e.target.value)}
-              className="size-9 rounded-xl border border-[#3A2E24] cursor-pointer bg-transparent"
+              className="size-9 rounded-xl border border-[#E8DFD4] cursor-pointer bg-transparent"
             />
           </div>
-          {state.error && <p className="text-xs text-red-400">{state.error}</p>}
+          {state.error && <p className="text-xs text-red-600">{state.error}</p>}
           <div className="flex justify-end gap-2">
             <button type="submit" disabled={state.saving} className="px-4 py-2 rounded-xl bg-[#C8794D] text-white font-bold text-xs cursor-pointer">
               {state.saving ? 'Envoi...' : state.item ? 'Mettre à jour' : 'Ajouter'}
@@ -1125,18 +1125,18 @@ function ColorModal({
           </div>
         </form>
 
-        <div className="max-h-60 overflow-y-auto grid grid-cols-2 gap-2 pt-2 border-t border-[#3A2E24]">
+        <div className="max-h-60 overflow-y-auto grid grid-cols-2 gap-2 pt-2 border-t border-[#E8DFD4]">
           {colors.map(c => (
-            <div key={c.id} className="flex items-center justify-between p-2.5 rounded-xl bg-[#15120F] border border-[#3A2E24] text-xs">
+            <div key={c.id} className="flex items-center justify-between p-2.5 rounded-xl bg-[#FAF8F5] border border-[#E8DFD4] text-xs">
               <div className="flex items-center gap-2 truncate">
-                <div className="size-4 rounded-full border border-white/20 shrink-0" style={{ backgroundColor: c.hex }} />
-                <span className="font-semibold text-[#F5F0E8] truncate">{c.name || c.label}</span>
+                <div className="size-4 rounded-full border border-[#E2DBD0] shrink-0" style={{ backgroundColor: c.hex }} />
+                <span className="font-semibold text-[#1E1510] truncate">{c.name || c.label}</span>
               </div>
               <div className="flex items-center gap-1 shrink-0">
-                <button onClick={() => onSelectEdit(c)} className="p-1 text-[#D9C8AE] hover:text-white cursor-pointer">
+                <button onClick={() => onSelectEdit(c)} className="p-1 text-[#334155] hover:text-white cursor-pointer">
                   <Edit2 className="size-3" />
                 </button>
-                <button onClick={() => onDelete(c)} className="p-1 text-red-400 hover:text-red-300 cursor-pointer">
+                <button onClick={() => onDelete(c)} className="p-1 text-red-600 hover:text-red-700 cursor-pointer">
                   <Trash2 className="size-3" />
                 </button>
               </div>

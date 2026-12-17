@@ -24,52 +24,56 @@ export default function AdminEspacesDExceptionPage() {
   }, [])
 
   return (
-    <div className="p-6 md:p-10 space-y-8 text-left text-[#0F172A]">
-      {/* ─── Header ─── */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E8DFD4] pb-6">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF0E6] border border-[#E8DFD4] text-[#C17D59] text-xs uppercase tracking-widest mb-2 font-semibold">
-            <Briefcase className="size-3.5" /> Architecture Monumentale &amp; Projets Clés en Main
+    <div className="space-y-6 pb-10 text-left text-[#0F172A]">
+      {/* ─── Header Unifié ─── */}
+      <div className="relative bg-white border border-[#E8DFD4] rounded-2xl p-6 shadow-xs overflow-hidden">
+        <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#C17D59] via-[#C8960C] to-[#E5D7C5]" />
+
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FDF8EE] border border-[#E8D7B0] text-[#996515] text-[10.5px] uppercase tracking-widest mb-2 font-bold">
+              <Briefcase className="size-3 text-[#C8960C]" /> Architecture Monumentale &amp; Projets Clés en Main
+            </div>
+            <h1 className="font-serif text-2xl sm:text-3xl text-[#1E1510] font-bold tracking-tight">
+              Espaces d&apos;Exception
+            </h1>
+            <p className="text-xs sm:text-sm text-[#64748B] mt-1 max-w-2xl">
+              Gérez séparément les demandes d&apos;études personnalisées des clients et votre portfolio de prestige.
+            </p>
           </div>
-          <h1 className="font-heading text-3xl md:text-4xl text-[#0F172A] font-bold">
-            Espaces d&apos;Exception
-          </h1>
-          <p className="text-sm text-[#475569] mt-1 font-normal">
-            Gérez séparément les demandes d&apos;études personnalisées des clients et votre portfolio de prestige.
-          </p>
+
+          {/* ─── Switcher des Onglets Unifié ─── */}
+          <div className="inline-flex bg-[#EFECE6] p-1.5 rounded-2xl border border-[#E2DBD0] gap-1.5 self-start md:self-auto shrink-0">
+            <button
+              onClick={() => setActiveTab('demandes')}
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                activeTab === 'demandes'
+                  ? 'bg-white text-[#1E1510] shadow-xs border border-[#E2DBD0]'
+                  : 'text-[#64748B] hover:text-[#1E1510]'
+              }`}
+            >
+              <InboxIcon className="size-3.5 text-[#C17D59]" />
+              <span>Demandes Reçues</span>
+              {pendingCount > 0 && (
+                <span className="ml-0.5 bg-[#FDF8EE] text-[#996515] border border-[#E8D7B0] text-[10px] font-extrabold rounded-full px-1.5 py-0.2">
+                  {pendingCount}
+                </span>
+              )}
+            </button>
+
+            <button
+              onClick={() => setActiveTab('projets')}
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                activeTab === 'projets'
+                  ? 'bg-white text-[#1E1510] shadow-xs border border-[#E2DBD0]'
+                  : 'text-[#64748B] hover:text-[#1E1510]'
+              }`}
+            >
+              <Briefcase className="size-3.5 text-[#C8960C]" />
+              <span>Mes Projets Clés en Main</span>
+            </button>
+          </div>
         </div>
-      </div>
-
-      {/* ─── Switcher des Onglets ─── */}
-      <div className="flex gap-2 p-1.5 bg-[#EFECE6] border border-[#E2DBD0] rounded-xl w-fit">
-        <button
-          onClick={() => setActiveTab('demandes')}
-          className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
-            activeTab === 'demandes'
-              ? 'bg-[#C17D59] text-white shadow-sm'
-              : 'text-[#475569] hover:text-[#0F172A]'
-          }`}
-        >
-          <InboxIcon className="size-4" />
-          <span>Demandes Reçues</span>
-          {pendingCount > 0 && (
-            <span className="ml-1 bg-white text-[#C17D59] text-[10px] font-black rounded-full w-5 h-5 flex items-center justify-center shadow-xs">
-              {pendingCount}
-            </span>
-          )}
-        </button>
-
-        <button
-          onClick={() => setActiveTab('projets')}
-          className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
-            activeTab === 'projets'
-              ? 'bg-white text-[#0F172A] shadow-sm border border-[#E2DBD0]'
-              : 'text-[#475569] hover:text-[#0F172A]'
-          }`}
-        >
-          <Briefcase className="size-4" />
-          <span>Mes Projets Clés en Main</span>
-        </button>
       </div>
 
       {/* ─── Contenu des Onglets ─── */}
